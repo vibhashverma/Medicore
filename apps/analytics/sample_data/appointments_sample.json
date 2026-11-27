@@ -1,0 +1,8 @@
+{"rows": [
+ {"appointment_id":"A1","provider_id":"P1","start_at":"2026-03-02T14:00:00Z","end_at":"2026-03-02T14:30:00Z","status":"completed","checked_in_at":"2026-03-02T13:50:00Z","encounter_started_at":"2026-03-02T14:05:00Z"},
+ {"appointment_id":"A2","provider_id":"P1","start_at":"2026-03-02T14:30:00Z","end_at":"2026-03-02T15:00:00Z","status":"no_show"},
+ {"appointment_id":"A3","provider_id":"P1","start_at":"2026-03-02T15:00:00Z","end_at":"2026-03-02T15:30:00Z","status":"cancelled"},
+ {"appointment_id":"A4","provider_id":"P2","start_at":"2026-03-02T09:00:00Z","end_at":"2026-03-02T09:30:00Z","status":"completed","checked_in_at":"2026-03-02T08:55:00Z","encounter_started_at":"2026-03-02T09:20:00Z"},
+ {"appointment_id":"A5","provider_id":"P2","start_at":"2026-03-02T10:00:00Z","end_at":"2026-03-02T09:00:00Z","status":"scheduled"},
+ {"appointment_id":"A6","provider_id":"P2","start_at":"2026-03-02T11:00:00Z","end_at":"2026-03-02T11:30:00Z","status":"teleported"}
+]}

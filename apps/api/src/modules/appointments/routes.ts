@@ -108,7 +108,7 @@ async function transition(req: Request, id: string, to: string, opts: { reason?:
     if (!canTransition(APPOINTMENT_TRANSITIONS, a.status, to)) {
       throw conflict('INVALID_STATE_TRANSITION', `Cannot change an appointment from ${a.status} to ${to}`);
     }
-    await c.query(`UPDATE appointments SET status=$2, cancel_reason=COALESCE($3,cancel_reason), updated_at=now() WHERE id=$1`, [id, to, opts.reason ?? null]);
+    await c.query(`UPDATE appointments SET status=$2, cancel_reason=COALESCE($3,cancel_reason), checked_in_at = CASE WHEN $2='checked_in' THEN now() ELSE checked_in_at END, updated_at=now() WHERE id=$1`, [id, to, opts.reason ?? null]);
     if (to === 'cancelled') {
       await queueNotification(c, { patientId: a.patient_id, type: 'appointment_cancellation', key: `appt:${id}:cancel`, payload: { appointmentId: id } });
       await enqueue(c, 'waitlist_offer', `waitlist:${id}`, { appointmentId: id });

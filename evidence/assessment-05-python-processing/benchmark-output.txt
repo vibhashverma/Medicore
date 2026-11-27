@@ -1,0 +1,2 @@
+rows=100000 valid=90000 rejected=10000 best=1.083s median=1.110s throughput=92,352 rows/s
+correctness check passed

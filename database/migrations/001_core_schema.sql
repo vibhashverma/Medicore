@@ -132,6 +132,7 @@ CREATE TABLE appointments (
     CHECK (status IN ('scheduled','confirmed','checked_in','in_progress','completed','cancelled','no_show')),
   reason text,
   cancel_reason text,
+  checked_in_at timestamptz,
   rescheduled_from uuid REFERENCES appointments(id),
   created_by uuid REFERENCES users(id),
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -386,3 +387,5 @@ CREATE TABLE idempotency_keys (
 CREATE SEQUENCE invoice_seq START 1000;
 -- Invalid prescription guard: one active order per patient+medication
 CREATE UNIQUE INDEX rx_one_active ON medication_orders (patient_id, lower(medication)) WHERE status = 'active';
+-- An inbound FHIR resource can only be imported once (idempotent import)
+CREATE UNIQUE INDEX fhir_import_once ON fhir_sync_records (resource_type, remote_id) WHERE direction = 'import';
