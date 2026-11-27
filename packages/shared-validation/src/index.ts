@@ -20,11 +20,14 @@ export const registerPatientAccountSchema = z.object({
 export const passwordResetRequestSchema = z.object({ email: z.string().email() });
 export const passwordResetConfirmSchema = z.object({ token: z.string().min(20).max(200), password: passwordSchema });
 
+/** HTML forms send '' for an untouched optional field; treat that as absent instead of failing validation. */
+const blankToUndefined = <T extends z.ZodTypeAny>(s: T) => z.union([z.literal(''), s]).optional().transform((v) => (v === '' ? undefined : (v as z.infer<T> | undefined)));
+
 export const patientCreateSchema = z.object({
   firstName: name, lastName: name, dateOfBirth: z.string().date(),
   sex: z.enum(['female', 'male', 'other', 'unknown']),
-  phone: phone.optional(), email: z.string().email().optional(),
-  address: z.string().trim().max(300).optional(), medicalHistory: z.string().max(5000).optional(),
+  phone: blankToUndefined(phone), email: blankToUndefined(z.string().email()),
+  address: blankToUndefined(z.string().trim().max(300)), medicalHistory: blankToUndefined(z.string().max(5000)),
 });
 export const patientUpdateSchema = patientCreateSchema.partial().extend({ status: z.enum(['active', 'inactive', 'deceased']).optional() })
   .refine((o) => Object.keys(o).length > 0, 'No fields to update');

@@ -13,7 +13,7 @@ function Doctor() {
   const router = useRouter();
   const mine = useQuery({ queryKey: ['encounters', 'mine'], queryFn: () => get<{ id: string; patientName: string; mrn: string; status: string; chiefComplaint?: string; startedAt?: string }[]>('/encounters/mine') });
   const ready = useQuery({ queryKey: ['appts', 'checked-in'], queryFn: () => list<Appt>(`/appointments${qs({ status: 'checked_in', pageSize: 20 })}`) });
-  const start = useAction((a: Appt) => post<{ id: string }>('/encounters', { patientId: a.patientId, appointmentId: a.id, chiefComplaint: a.reason }, newKey()),
+  const start = useAction((a: Appt) => post<{ id: string }>('/encounters', { patientId: a.patientId, appointmentId: a.id, chiefComplaint: a.reason ?? undefined }, newKey()),
     { ok: 'Encounter started', invalidate: [['encounters'], ['appts']], onSuccess: (r) => router.push(`/encounters/${r.id}`) });
   return (
     <div className="space-y-4">

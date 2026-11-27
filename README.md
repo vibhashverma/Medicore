@@ -90,7 +90,7 @@ cd apps\web ; npx playwright install chromium ; npx playwright test        # E2E
 Latest local results are in [PROJECT_STATUS.md](PROJECT_STATUS.md) and [evidence/](evidence/README.md). Strategy: [docs/testing/TESTING.md](docs/testing/TESTING.md).
 
 ## API
-Swagger UI `http://localhost:4000/api/docs` · OpenAPI [docs/api/openapi.json](docs/api/openapi.json) · Postman [docs/api/medicore.postman_collection.json](docs/api/medicore.postman_collection.json) (generated from one registry; a test fails if docs and routes drift). Regenerate: `npm run docs:generate -w apps/api`.
+Swagger UI `http://localhost:4000/api/docs/` (API port only; via the web proxy it loops) · OpenAPI [docs/api/openapi.json](docs/api/openapi.json) · Postman [docs/api/medicore.postman_collection.json](docs/api/medicore.postman_collection.json) (generated from one registry; a test fails if docs and routes drift). Regenerate: `npm run docs:generate -w apps/api`.
 
 ## Repository layout
 ```

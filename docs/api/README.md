@@ -2,7 +2,7 @@
 
 | Artifact | Location |
 |---|---|
-| Swagger UI (live) | `GET /api/docs` on the API (also through the web origin: `http://localhost:3000/api/docs`) |
+| Swagger UI (live) | `GET /api/docs/` on the API origin (e.g. `http://localhost:4000/api/docs/`). Known issue: not reachable through the web proxy (redirect loop); `/api/openapi.json` does work through it |
 | OpenAPI 3 spec | [openapi.json](openapi.json) (also `GET /api/openapi.json`) |
 | Postman collection | [medicore.postman_collection.json](medicore.postman_collection.json) — run **POST /auth/login** first (stores `{{accessToken}}`), set `{{baseUrl}}` |
 | Real request/response samples | [evidence/capstone/live-demo-transcript.md](../../evidence/capstone/live-demo-transcript.md) (captured from the running stack) |
