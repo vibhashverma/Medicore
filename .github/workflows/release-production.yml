@@ -1,0 +1,53 @@
+# PRODUCTION release. Never automatic: runs only when a maintainer dispatches it for a version tag, and the job targets the
+# GitHub Environment "production", which must be configured with REQUIRED REVIEWERS (the approval gate) and a wait timer.
+# TEMPLATE: not yet exercised (no production VM/domain attached to this project).
+name: Release production
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Tag to release (must already have a green CI + successful staging deploy), e.g. v1.0.0"
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  verify:
+    name: Verify the tag is green and deployed to staging
+    runs-on: ubuntu-latest
+    permissions: { contents: read, checks: read, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.version_tag }}", fetch-depth: 0 }
+      - name: Tag must be reachable from main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - name: CI must have succeeded for this commit
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sha=$(git rev-parse HEAD)
+          gh api repos/${{ github.repository }}/actions/workflows/ci.yml/runs?head_sha=$sha --jq '.workflow_runs[0].conclusion' | grep -qx success
+
+  backup-and-deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production        # <- approval gate: required reviewers configured in repo settings
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.version_tag }}" }
+      - name: Pre-release database backup (must succeed before anything changes)
+        env: { SSH_KEY: "${{ secrets.SSH_KEY }}" }
+        run: |
+          install -m 600 /dev/null key && printf '%s\n' "$SSH_KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "~/medicore/scripts/backup.sh pre-release-${{ inputs.version_tag }}"
+      - name: Promote the already-built, already-tested images (no rebuild)
+        env: { SSH_KEY: "${{ secrets.SSH_KEY }}" }
+        run: |
+          sha=$(git rev-parse HEAD)
+          ssh -i key ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cd ~/medicore && sed -i '/^IMAGE_TAG=/d' .env && echo IMAGE_TAG=$sha >> .env && docker compose -f docker-compose.yml -f docker-compose.deploy.yml pull && docker compose -f docker-compose.yml -f docker-compose.deploy.yml up -d --remove-orphans"
+      - name: Health check, automatic stop on failure
+        run: |
+          for i in $(seq 1 40); do curl -fsS https://${{ vars.PRODUCTION_HOST }}/api/openapi.json -o /dev/null && echo healthy && exit 0; sleep 5; done
+          echo "::error::production unhealthy - follow the rollback runbook in docs/deployment/DEPLOYMENT.md"; exit 1

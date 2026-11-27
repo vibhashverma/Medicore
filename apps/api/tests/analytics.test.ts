@@ -6,7 +6,7 @@ import { api, as, closeDb, futureSlot, resetDb } from './helpers';
 import { config } from '../src/config';
 
 const dir = path.resolve(__dirname, '../../analytics');
-const py = path.join(dir, '.venv', 'Scripts', 'python.exe');
+const py = process.platform === 'win32' ? path.join(dir, '.venv', 'Scripts', 'python.exe') : path.join(dir, '.venv', 'bin', 'python');
 const havePy = fs.existsSync(py);
 let child: ChildProcess | undefined;
 

@@ -1,0 +1,9 @@
+
+> medicore@0.1.0 dev:fhir-mock
+> npm run dev:mock -w apps/worker
+
+
+> @medicore/worker@0.1.0 dev:mock
+> tsx mock/server.ts
+
+MediCore MOCK FHIR server (in-memory, synthetic data only) listening on :4010

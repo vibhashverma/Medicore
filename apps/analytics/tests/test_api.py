@@ -1,4 +1,4 @@
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import UTC, date, datetime, time
 from pathlib import Path
 
 import pytest
@@ -12,7 +12,7 @@ SAMPLES = Path(__file__).resolve().parent.parent / "sample_data"
 
 
 def dt(day, h, m=0):
-    return datetime(2026, 3, day, h, m, tzinfo=timezone.utc)
+    return datetime(2026, 3, day, h, m, tzinfo=UTC)
 
 
 class FakeRepo:

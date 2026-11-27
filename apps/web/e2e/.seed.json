@@ -1,37 +1,37 @@
 {
   "users": {
-    "admin": "074ad9d2-b921-4544-8793-eabd21bd40ba",
-    "reception": "83220443-4cca-4fb6-919b-5e6d96dcb891",
-    "doctor1": "8671d135-32ee-4ad3-82a8-c6f1461c6477",
-    "doctor2": "eafa3eee-2b4d-4dd6-ad2e-e9f8d757df7c",
-    "nurse": "c6c46ea8-dbe5-48e4-a631-f3a18cc4fbc7",
-    "lab1": "8bec7c4d-bc9a-4bed-afb6-8e5ddafcde00",
-    "lab2": "f70a3d3d-352c-49c9-b021-ca882584c142",
-    "billing": "d3534011-191a-40c7-ae03-3b0809734a1e",
-    "alice": "6213d734-ce44-4dd2-abd3-0507aea1a428",
-    "bob": "e3bbabf3-9920-4a06-a821-feaf4f06099f",
-    "carol": "1cff2298-d292-4ca6-a2ec-91403f479dcc"
+    "admin": "803bfc37-9ac3-46dd-a63f-e895349bdf91",
+    "reception": "df3a3389-df22-4903-a118-830415cb13ce",
+    "doctor1": "4d32ccc2-65d1-49b9-930c-cb2cbc327c40",
+    "doctor2": "d8b26014-3948-4b0e-b915-c7825cf81b72",
+    "nurse": "2b9f90a6-9c8d-412a-82ab-03366941968e",
+    "lab1": "76b2f7c9-6a3b-48a9-97ec-68038ff1b238",
+    "lab2": "c6092751-fbc6-4f5e-9d3b-5f1a77fb87e3",
+    "billing": "178e9efe-e50f-4552-a5da-09a4c9e7f588",
+    "alice": "d590310a-db76-44ad-8873-ff10c0b0ad11",
+    "bob": "b2ef8120-f52e-4606-913a-21e114b23f10",
+    "carol": "492b89f8-de30-4ec5-a116-dfc5ba1a46d9"
   },
   "staff": {
-    "admin": "64434316-f4f2-4e45-be56-72d1bb156d3c",
-    "reception": "779cffe1-1316-42b8-ad40-f33945b38dcd",
-    "doctor1": "20abdd74-818a-4f79-ae08-ccc0b806488a",
-    "doctor2": "e810d3f3-71c0-4d56-aa72-2fcb28e9cac6",
-    "nurse": "5fc4a1a2-37aa-49b6-baf7-ca502f5c523d",
-    "lab1": "6f24fbba-d268-4145-b49e-bc069183f854",
-    "lab2": "f09a9a02-5b90-45b3-b4c3-bc2cd907c4dd",
-    "billing": "f1484487-caad-488d-aacd-de940bf1a56a"
+    "admin": "44f68f56-f165-4a18-a4f1-3f55c5c572bb",
+    "reception": "46bcaff8-4d96-4446-9b7a-fb999c484dbd",
+    "doctor1": "bbae4b5f-6896-4d7b-a857-f7ac87f5ca0e",
+    "doctor2": "3d686022-912e-4d3e-8ea2-a5f9cbe92f67",
+    "nurse": "1ed6d84a-f2e8-4a4e-bf70-3b526b38002e",
+    "lab1": "d7828d15-25b1-4644-a4dc-5c8c7bf6f56b",
+    "lab2": "7716c8ea-6488-4d31-ad7e-97226f69168a",
+    "billing": "00287e15-e58d-4b69-844a-53187fd3bb78"
   },
   "patients": {
-    "alice": "b0bdc12e-8746-467f-a520-f88c19e29c4a",
-    "bob": "553ed517-9491-4fee-b7ee-b767208c5a9f",
-    "carol": "cb99578f-9555-4385-86b0-fadb0aa07a75"
+    "alice": "fd6d1749-a978-47e3-bd18-1049bedfd770",
+    "bob": "2aa93492-d1a6-43d2-a19d-8e40bc9235cb",
+    "carol": "8d91fcae-1f07-4ca9-b286-94b32e7704f8"
   },
   "departments": {
-    "CARD": "39da4174-3c1d-4882-8e9f-3a8cb6f6bdd1",
-    "GEN": "a7969ce6-1309-4d2c-86e8-a699ae0f5652",
-    "LAB": "b9f07444-486c-449d-a33e-6e326670bcda",
-    "ADM": "8b67c2cc-c197-4e67-8593-e324190b0f7b"
+    "CARD": "68d1e0eb-1b6f-42d3-aa47-2fcba795e11e",
+    "GEN": "5b21dadf-5a97-4925-82f4-4b1748b516d3",
+    "LAB": "950e4879-7c95-4311-95cb-552296c4de5b",
+    "ADM": "a4d3c978-0c42-4885-8d0c-269ba32130af"
   },
   "password": "E2e-Password-123"
 }

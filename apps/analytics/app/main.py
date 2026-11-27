@@ -8,7 +8,7 @@ import os
 import time
 import uuid
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Any, Literal, Protocol
 from zoneinfo import ZoneInfo
 
@@ -97,7 +97,7 @@ async def request_context(request: Request, call_next):
     t0 = time.perf_counter()
     try:
         resp = await call_next(request)
-    except Exception:  # noqa: BLE001 - last-resort handler, details only in logs
+    except Exception:
         log.exception("unhandled error request_id=%s", rid)
         resp = JSONResponse({"error": {"code": "INTERNAL_ERROR", "message": "Something went wrong", "requestId": rid}}, status_code=500)
     resp.headers["X-Request-Id"] = rid
@@ -136,7 +136,7 @@ Range = Annotated[DateRange, Depends(range_params)]
 
 
 def utc(d: date) -> datetime:
-    return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
+    return datetime(d.year, d.month, d.day, tzinfo=UTC)
 
 
 class DatasetRequest(BaseModel):
@@ -152,7 +152,7 @@ def guard_db(fn):
             return fn(*a, **kw)
         except HTTPException:
             raise
-        except Exception:  # noqa: BLE001
+        except Exception:
             log.exception("database error")
             raise HTTPException(503, detail={"code": "DB_UNAVAILABLE", "message": "Data source is temporarily unavailable"}) from None
     return wrapper

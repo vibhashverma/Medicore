@@ -1,0 +1,46 @@
+
+> medicore@0.1.0 dev:api
+> npm run dev -w apps/api
+
+
+> @medicore/api@0.1.0 dev
+> tsx watch src/server.ts
+
+{"level":30,"time":1795813065444,"service":"api","port":4317,"msg":"api listening"}
+{"level":30,"time":1795813068708,"service":"api","req":{"id":"60bb5db2-1a42-4625-911c-0915d157f926","method":"GET","url":"/ready"},"res":{"statusCode":200},"responseTime":120,"msg":"request completed"}
+{"level":30,"time":1795813069199,"service":"api","req":{"id":"68d5c449-5872-4848-9851-580e6b47d84b","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":402,"msg":"request completed"}
+{"level":30,"time":1795813100796,"service":"api","req":{"id":"8726bb96-67fb-4332-af52-23022c702f30","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":470,"msg":"request completed"}
+2:50:36 AM [tsx] change in ./src\app.ts Restarting...
+{"level":30,"time":1795814440529,"service":"api","port":4317,"msg":"api listening"}
+{"level":30,"time":1795815144536,"service":"api","req":{"id":"7f49fbf0-ce02-4311-87fe-dc95ec9f20b2","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":380,"msg":"request completed"}
+{"level":30,"time":1795815144712,"service":"api","req":{"id":"9d651be0-53d7-4926-af88-09934faa60c1","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":160,"msg":"request completed"}
+{"level":30,"time":1795815144857,"service":"api","req":{"id":"69ef9d88-dac3-4382-84c6-83d1f8957ddb","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":138,"msg":"request completed"}
+{"level":30,"time":1795815144980,"service":"api","req":{"id":"51b4fcff-ba68-41e6-89a8-82bd5cefafd5","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":119,"msg":"request completed"}
+{"level":30,"time":1795815145104,"service":"api","req":{"id":"2e4f7180-28d7-40ea-9065-0b19a114bd82","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":120,"msg":"request completed"}
+{"level":30,"time":1795815145224,"service":"api","req":{"id":"d7d2990b-8e0a-49cf-8b4e-e97ff0fc5e5c","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":117,"msg":"request completed"}
+{"level":30,"time":1795815145347,"service":"api","req":{"id":"ec2bb26b-fa61-473a-8e27-080ae922fa9e","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":119,"msg":"request completed"}
+{"level":30,"time":1795815145470,"service":"api","req":{"id":"608a3ea2-ba6e-4910-98bf-4af7f9062b2a","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":120,"msg":"request completed"}
+{"level":30,"time":1795815145599,"service":"api","req":{"id":"6a4af1b9-8231-45f0-a1b2-5ce67e191ffd","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":123,"msg":"request completed"}
+{"level":30,"time":1795815145727,"service":"api","req":{"id":"da875d28-5939-4ecd-a386-e8982e947eb7","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":200},"responseTime":122,"msg":"request completed"}
+{"level":30,"time":1795815145753,"service":"api","req":{"id":"c3b055ab-bd6d-4f0d-ba02-6153a4c8f343","method":"POST","url":"/api/v1/patients"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":201},"responseTime":21,"msg":"request completed"}
+{"level":30,"time":1795815145772,"service":"api","req":{"id":"f3766e65-bd09-49ec-97ab-24767fde251b","method":"GET","url":"/api/v1/providers"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":200},"responseTime":16,"msg":"request completed"}
+{"level":30,"time":1795815145875,"service":"api","req":{"id":"c73395aa-4e2c-4457-8982-99d3376def48","method":"POST","url":"/api/v1/appointments"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":201},"responseTime":101,"msg":"request completed"}
+{"level":30,"time":1795815145882,"service":"api","req":{"id":"c5262634-a00c-44bc-80b9-7998be5145c6","method":"POST","url":"/api/v1/appointments"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":201},"responseTime":5,"msg":"request completed"}
+{"level":30,"time":1795815145892,"service":"api","req":{"id":"51a19ce5-d5cb-4730-8187-13920338c6a4","method":"POST","url":"/api/v1/patients"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":201},"responseTime":8,"msg":"request completed"}
+{"level":30,"time":1795815145907,"service":"api","req":{"id":"6ae9f4ab-b600-408a-935a-213fcc7ace48","method":"POST","url":"/api/v1/appointments"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":409},"responseTime":13,"msg":"request completed"}
+{"level":30,"time":1795815145915,"service":"api","req":{"id":"597c4d22-33f6-4ffa-a8d8-b8810e446b66","method":"GET","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd"},"userId":"eb3f571c-f23c-4da5-b9d3-4a624d684247","res":{"statusCode":404},"responseTime":6,"msg":"request completed"}
+{"level":30,"time":1795815145931,"service":"api","req":{"id":"200ef07f-6070-41a4-9090-4f9be0332ca5","method":"GET","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/summary"},"userId":"6c84a558-ff7d-4466-915d-0a42d4669a2e","res":{"statusCode":404},"responseTime":15,"msg":"request completed"}
+{"level":30,"time":1795815145940,"service":"api","req":{"id":"722097b6-c621-4fc6-be9b-dbb85e142b30","method":"GET","url":"/api/v1/audit-logs"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":403},"responseTime":8,"msg":"request completed"}
+{"level":30,"time":1795815145951,"service":"api","req":{"id":"21c37930-866b-4f3d-9dcb-1e9513dea0a0","method":"POST","url":"/api/v1/encounters"},"userId":"7675b300-1924-43f0-9395-a4ba10ffc4aa","res":{"statusCode":404},"responseTime":9,"msg":"request completed"}
+{"level":30,"time":1795815145965,"service":"api","req":{"id":"7b4732e0-5d49-440f-9bee-ba60aa4d316b","method":"POST","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/care-assignments"},"userId":"7675b300-1924-43f0-9395-a4ba10ffc4aa","res":{"statusCode":201},"responseTime":10,"msg":"request completed"}
+{"level":30,"time":1795815145979,"service":"api","req":{"id":"f9e41779-b5d7-4a72-8fe7-55c43874fb4b","method":"GET","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/summary"},"userId":"7675b300-1924-43f0-9395-a4ba10ffc4aa","res":{"statusCode":403},"responseTime":12,"msg":"request completed"}
+{"level":30,"time":1795815145997,"service":"api","req":{"id":"125cf502-f541-4fa9-a7d0-9b6349b3f0bb","method":"POST","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/consents"},"userId":"a23586c4-c8aa-4367-862f-0b5a151e1eb0","res":{"statusCode":201},"responseTime":15,"msg":"request completed"}
+{"level":30,"time":1795815146198,"service":"api","req":{"id":"6ce6b32e-f893-4fb2-b855-0b70796ee3e3","method":"GET","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/summary"},"userId":"7675b300-1924-43f0-9395-a4ba10ffc4aa","res":{"statusCode":200},"responseTime":199,"msg":"request completed"}
+{"level":30,"time":1795815146263,"service":"api","req":{"id":"2dca27e3-2823-49eb-b65a-4399140c9db3","method":"POST","url":"/api/v1/consents/a208470c-99f6-43d0-a6a9-367474586c39/revoke"},"userId":"a23586c4-c8aa-4367-862f-0b5a151e1eb0","res":{"statusCode":200},"responseTime":62,"msg":"request completed"}
+{"level":30,"time":1795815146290,"service":"api","req":{"id":"b1ab1962-6d6c-4e96-b1a4-557b3d32b83f","method":"GET","url":"/api/v1/patients/6486017e-ff3d-498a-bfe7-d53cbdf7e9dd/summary"},"userId":"7675b300-1924-43f0-9395-a4ba10ffc4aa","res":{"statusCode":403},"responseTime":24,"msg":"request completed"}
+{"level":30,"time":1795815146308,"service":"api","req":{"id":"8a9b1805-b895-42fd-b50f-c36f0b2680c0","method":"GET","url":"/api/v1/me/access-history"},"userId":"a23586c4-c8aa-4367-862f-0b5a151e1eb0","res":{"statusCode":200},"responseTime":13,"msg":"request completed"}
+{"level":30,"time":1795815146317,"service":"api","req":{"id":"d9a212de-db7b-4ec7-8a18-19e458dcbd27","method":"GET","url":"/api/v1/audit-logs"},"userId":"16d8be06-f370-4ce2-8369-57fbbeac32f0","res":{"statusCode":200},"responseTime":7,"msg":"request completed"}
+{"level":30,"time":1795815146325,"service":"api","req":{"id":"ec0dfa1d-cde4-458f-9879-161c6bcec77c","method":"POST","url":"/api/v1/patients"},"userId":"ffd89737-a94b-46b6-84e3-9049ada99bb4","res":{"statusCode":400},"responseTime":5,"msg":"request completed"}
+{"level":30,"time":1795815146328,"service":"api","req":{"id":"f9ab693f-1c6d-4a3b-9f6d-7974238e6df1","method":"GET","url":"/api/v1/patients"},"res":{"statusCode":401},"responseTime":1,"msg":"request completed"}
+{"level":30,"time":1795815146680,"service":"api","req":{"id":"07e4b613-83f6-4e0f-b7da-8567b3edd4de","method":"GET","url":"/api/v1/analytics/population"},"userId":"16d8be06-f370-4ce2-8369-57fbbeac32f0","res":{"statusCode":200},"responseTime":350,"msg":"request completed"}
+{"level":30,"time":1795815146694,"service":"api","req":{"id":"e50e0d92-d5a9-444d-b33a-718f93ff342b","method":"GET","url":"/api/v1/fhir/Patient/3293643b-fd7e-40fa-a7a7-2e112aa4f5f5"},"userId":"16d8be06-f370-4ce2-8369-57fbbeac32f0","res":{"statusCode":403},"responseTime":12,"msg":"request completed"}

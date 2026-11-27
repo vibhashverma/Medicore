@@ -1,0 +1,18 @@
+INFO:     Started server process [22264]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+{"ts":"2026-11-28 02:27:33,257","level":"INFO","msg":"GET /ready -> 200 411.3ms request_id=127125a7-36bf-4ec9-8591-51ca738d7196"}
+INFO:     127.0.0.1:60087 - "GET /ready HTTP/1.1" 200 OK
+{"ts":"2026-11-28 03:02:26,662","level":"INFO","msg":"GET /v1/reports/population -> 200 141.8ms request_id=07e4b613-83f6-4e0f-b7da-8567b3edd4de"}
+INFO:     127.0.0.1:63356 - "GET /v1/reports/population HTTP/1.1" 200 OK
+{"ts":"2026-11-28 03:07:39,612","level":"INFO","msg":"GET /v1/reports/population -> 200 75.2ms request_id=b6cd0a11-425b-4e3e-a234-f4ef31277885"}
+INFO:     127.0.0.1:62325 - "GET /v1/reports/population HTTP/1.1" 200 OK
+{"ts":"2026-11-28 03:07:40,115","level":"INFO","msg":"GET /v1/reports/utilization -> 200 232.2ms request_id=81fe2fd2-0f54-4c3c-9987-19c99e4db195"}
+INFO:     127.0.0.1:62328 - "GET /v1/reports/utilization?start=2026-11-01&end=2026-12-31 HTTP/1.1" 200 OK
+{"ts":"2026-11-28 03:07:40,497","level":"INFO","msg":"GET /v1/reports/wait-times -> 200 80.2ms request_id=acccf308-8940-4180-9a98-c04543c63c08"}
+INFO:     127.0.0.1:62332 - "GET /v1/reports/wait-times?start=2026-11-01&end=2026-12-31 HTTP/1.1" 200 OK
+{"ts":"2026-11-28 03:07:40,807","level":"INFO","msg":"GET /v1/reports/population -> 401 6.3ms request_id=28cd81f8-d0e4-4ca3-925c-f74b0be5ce63"}
+INFO:     127.0.0.1:62335 - "GET /v1/reports/population HTTP/1.1" 401 Unauthorized
+{"ts":"2026-11-28 03:07:41,085","level":"INFO","msg":"GET /v1/reports/utilization -> 422 2.3ms request_id=3d861ae4-c50b-400c-ae7a-1c572db70bb1"}
+INFO:     127.0.0.1:62337 - "GET /v1/reports/utilization?start=2026-05-01&end=2026-01-01 HTTP/1.1" 422 Unprocessable Content

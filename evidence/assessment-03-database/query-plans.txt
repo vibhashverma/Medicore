@@ -1,0 +1,106 @@
+      t       | count  
+--------------+--------
+ patients     |  20000
+ appointments | 133333
+(2 rows)
+
+--- Q1 provider day schedule (uses appt_provider_start_idx)
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort (actual rows=333.00 loops=1)
+   Sort Key: appointments.start_at
+   Sort Method: quicksort  Memory: 64kB
+   Buffers: shared hit=10
+   InitPlan 1
+     ->  Limit (actual rows=1.00 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on providers (actual rows=1.00 loops=1)
+                 Buffers: shared hit=1
+   ->  Bitmap Heap Scan on appointments (actual rows=333.00 loops=1)
+         Recheck Cond: ((provider_id = (InitPlan 1).col1) AND (start_at >= (now() - '5 days'::interval)) AND (start_at < (now() - '4 days'::interval)))
+         Heap Blocks: exact=6
+         Buffers: shared hit=10
+         ->  Bitmap Index Scan on appt_provider_start_idx (actual rows=333.00 loops=1)
+               Index Cond: ((provider_id = (InitPlan 1).col1) AND (start_at >= (now() - '5 days'::interval)) AND (start_at < (now() - '4 days'::interval)))
+               Index Searches: 1
+               Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=85
+ Planning Time: 2.675 ms
+ Execution Time: 0.166 ms
+(21 rows)
+
+--- Q2 patient history (uses appt_patient_start_idx)
+                                        QUERY PLAN                                        
+------------------------------------------------------------------------------------------
+ Limit (actual rows=7.00 loops=1)
+   Buffers: shared hit=13
+   InitPlan 1
+     ->  Index Scan using patients_mrn_key on patients (actual rows=1.00 loops=1)
+           Index Cond: (mrn = 'MRN00001234'::text)
+           Index Searches: 1
+           Buffers: shared hit=3
+   ->  Sort (actual rows=7.00 loops=1)
+         Sort Key: appointments.start_at DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=13
+         ->  Bitmap Heap Scan on appointments (actual rows=7.00 loops=1)
+               Recheck Cond: (patient_id = (InitPlan 1).col1)
+               Heap Blocks: exact=7
+               Buffers: shared hit=13
+               ->  Bitmap Index Scan on appt_patient_start_idx (actual rows=7.00 loops=1)
+                     Index Cond: (patient_id = (InitPlan 1).col1)
+                     Index Searches: 1
+                     Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=6
+ Planning Time: 0.210 ms
+ Execution Time: 0.089 ms
+(23 rows)
+
+--- Q3 conflict check path: GiST exclusion index probe
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using appt_no_patient_overlap on appointments (actual rows=0.00 loops=1)
+   Index Cond: (tstzrange(start_at, end_at) && tstzrange((now() - '3 days'::interval), ((now() - '3 days'::interval) + '00:30:00'::interval)))
+   Filter: (provider_id = (InitPlan 1).col1)
+   Index Searches: 1
+   Buffers: shared hit=26 read=1
+   InitPlan 1
+     ->  Limit (never executed)
+           ->  Seq Scan on providers (never executed)
+ Planning:
+   Buffers: shared hit=8
+ Planning Time: 0.258 ms
+ Execution Time: 1.872 ms
+(12 rows)
+
+--- Q4 patient lookup by MRN (unique index)
+                                QUERY PLAN                                
+--------------------------------------------------------------------------
+ Index Scan using patients_mrn_key on patients (actual rows=1.00 loops=1)
+   Index Cond: (mrn = 'MRN00012345'::text)
+   Index Searches: 1
+   Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=65
+ Planning Time: 0.209 ms
+ Execution Time: 0.033 ms
+(8 rows)
+
+--- Q5 patient search exactly as the API runs it (contains-match on name/MRN, trigram GIN indexes)
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit (actual rows=15.00 loops=1)
+   Buffers: shared hit=14339
+   ->  Index Scan using patients_name_idx on patients p (actual rows=15.00 loops=1)
+         Filter: ((deleted_at IS NULL) AND ((lower(last_name) ~~ '%last42%'::text) OR (lower(first_name) ~~ '%last42%'::text) OR (lower(mrn) ~~ '%last42%'::text)))
+         Rows Removed by Filter: 14228
+         Index Searches: 1
+         Buffers: shared hit=14339
+ Planning:
+   Buffers: shared hit=26
+ Planning Time: 0.221 ms
+ Execution Time: 15.711 ms
+(11 rows)
+

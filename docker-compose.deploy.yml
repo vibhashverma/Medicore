@@ -1,0 +1,26 @@
+# Production/staging overlay:  docker compose -f docker-compose.yml -f docker-compose.deploy.yml up -d
+# Pulls prebuilt images from GHCR (built + tested by CI) and puts Caddy in front for automatic HTTPS.
+# STATUS: template, not yet exercised on a real VM/domain.
+x-ghcr: &ghcr { pull_policy: always }
+
+services:
+  migrate:  { <<: *ghcr, image: "ghcr.io/${GHCR_REPO:?set GHCR_REPO}/backend:${IMAGE_TAG:?set IMAGE_TAG}" }
+  api:      { <<: *ghcr, image: "ghcr.io/${GHCR_REPO}/backend:${IMAGE_TAG}", environment: { COOKIE_SECURE: "true" } }
+  worker:   { <<: *ghcr, image: "ghcr.io/${GHCR_REPO}/backend:${IMAGE_TAG}" }
+  analytics: { <<: *ghcr, image: "ghcr.io/${GHCR_REPO}/analytics:${IMAGE_TAG}" }
+  web:
+    <<: *ghcr
+    image: "ghcr.io/${GHCR_REPO}/web:${IMAGE_TAG}"
+    ports: !reset []              # not published: only Caddy is reachable from the internet
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN}", ACME_EMAIL: "${ACME_EMAIL:?set ACME_EMAIL}" }
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
+    depends_on: { web: { condition: service_healthy } }
+    networks: [frontend]
+
+volumes:
+  caddy_data:
+  caddy_config:

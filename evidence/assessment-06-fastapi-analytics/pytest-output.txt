@@ -1,2 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\MediCore\apps\analytics\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\Desktop\MediCore\apps\analytics
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_api.py::test_requires_service_token PASSED                    [  5%]
+tests/test_api.py::test_utilization PASSED                               [ 10%]
+tests/test_api.py::test_wait_times_and_lab_turnaround PASSED             [ 15%]
+tests/test_api.py::test_population_suppresses_small_groups PASSED        [ 20%]
+tests/test_api.py::test_invalid_ranges[start=2026-03-05&end=2026-03-01-INVALID_RANGE] PASSED [ 25%]
+tests/test_api.py::test_invalid_ranges[start=2026-01-01&end=2028-01-01-RANGE_TOO_LARGE] PASSED [ 30%]
+tests/test_api.py::test_missing_and_malformed_params PASSED              [ 35%]
+tests/test_api.py::test_database_outage_returns_safe_503 PASSED          [ 40%]
+tests/test_api.py::test_process_labs_endpoint_with_sample_file PASSED    [ 45%]
+tests/test_api.py::test_process_endpoints_reject_unusable_datasets PASSED [ 50%]
+tests/test_api.py::test_process_appointments_sample PASSED               [ 55%]
+tests/test_processing.py::test_lab_sample_dataset_validation_and_report PASSED [ 60%]
+tests/test_processing.py::test_missing_required_columns_is_a_dataset_error PASSED [ 65%]
+tests/test_processing.py::test_bad_json_is_rejected[not json] PASSED     [ 70%]
+tests/test_processing.py::test_bad_json_is_rejected[{"rows": 5}] PASSED  [ 75%]
+tests/test_processing.py::test_bad_json_is_rejected[[1,2]] PASSED        [ 80%]
+tests/test_processing.py::test_nan_and_infinity_values_are_malformed_not_crashes PASSED [ 85%]
+tests/test_processing.py::test_implausible_value_rejected PASSED         [ 90%]
+tests/test_processing.py::test_appointment_sample_report PASSED          [ 95%]
+tests/test_processing.py::test_stats_helpers PASSED                      [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\hp\Desktop\MediCore\apps\analytics\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-20 passed, 1 warning in 1.36s
+======================== 20 passed, 1 warning in 1.38s ========================

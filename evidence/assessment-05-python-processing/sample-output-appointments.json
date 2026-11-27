@@ -1,0 +1,37 @@
+{
+  "report": {
+    "total_rows": 6,
+    "valid_rows": 4,
+    "rejected_rows": 2,
+    "providers": [
+      {
+        "provider_id": "P1",
+        "appointments": 3,
+        "booked_minutes": 60.0,
+        "no_show_rate": 0.3333,
+        "cancelled": 1,
+        "avg_wait_minutes": 15.0
+      },
+      {
+        "provider_id": "P2",
+        "appointments": 1,
+        "booked_minutes": 30.0,
+        "no_show_rate": 0.0,
+        "cancelled": 0,
+        "avg_wait_minutes": 25.0
+      }
+    ]
+  },
+  "rejected": [
+    {
+      "row": 5,
+      "reason": "end_not_after_start",
+      "detail": ""
+    },
+    {
+      "row": 6,
+      "reason": "invalid_status",
+      "detail": "teleported"
+    }
+  ]
+}

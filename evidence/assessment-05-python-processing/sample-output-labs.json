@@ -1,0 +1,77 @@
+{
+  "report": {
+    "total_rows": 10,
+    "valid_rows": 4,
+    "rejected_rows": 6,
+    "rejection_reasons": {
+      "invalid_reference_range": 1,
+      "invalid_unit": 1,
+      "malformed_value": 1,
+      "missing_value": 1,
+      "result_before_collection": 1,
+      "unknown_analyte": 1
+    },
+    "analytes": [
+      {
+        "analyte": "CHOL",
+        "unit": "mg/dL",
+        "count": 1,
+        "mean": 230.0,
+        "min": 230.0,
+        "max": 230.0,
+        "outside_reference_count": 1
+      },
+      {
+        "analyte": "GLU",
+        "unit": "mg/dL",
+        "count": 2,
+        "mean": 98.246,
+        "min": 92.0,
+        "max": 104.4928,
+        "outside_reference_count": 1
+      },
+      {
+        "analyte": "HGB",
+        "unit": "g/dL",
+        "count": 1,
+        "mean": 13.4,
+        "min": 13.4,
+        "max": 13.4,
+        "outside_reference_count": 0
+      }
+    ],
+    "median_turnaround_minutes": 102.5
+  },
+  "rejected": [
+    {
+      "row": 4,
+      "reason": "missing_value",
+      "detail": ""
+    },
+    {
+      "row": 5,
+      "reason": "malformed_value",
+      "detail": "abc"
+    },
+    {
+      "row": 6,
+      "reason": "invalid_unit",
+      "detail": "WBC expects 10^3/uL, got mg/dL"
+    },
+    {
+      "row": 8,
+      "reason": "unknown_analyte",
+      "detail": "XYZ"
+    },
+    {
+      "row": 9,
+      "reason": "invalid_reference_range",
+      "detail": ""
+    },
+    {
+      "row": 10,
+      "reason": "result_before_collection",
+      "detail": ""
+    }
+  ]
+}

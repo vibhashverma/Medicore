@@ -6,6 +6,7 @@ import { AppError, forbidden } from '../../lib/errors';
 import { audit } from '../../lib/audit';
 import { pool } from '../../db/pool';
 import { authorize } from '../../middleware/core';
+import { getCache } from '../../lib/cache';
 
 export const analyticsRouter = Router();
 
@@ -42,6 +43,14 @@ analyticsRouter.get('/:report', authorize('analytics.read'), ah(async (req, res)
     throw forbidden();
   }
   const qs = new URLSearchParams(req.query as Record<string, string>).toString();
+  // Reports are de-identified aggregates identical for every permitted role, so the cache key needs no user part.
+  // Role checks above ALWAYS run before the cache is consulted.
+  const cacheKey = `analytics:${req.params.report}:${qs}`;
+  const hit = await getCache().get(cacheKey);
+  if (hit) {
+    await audit(pool, req, { action: 'ANALYTICS_VIEWED', resourceType: 'report', resourceId: req.params.report, meta: { cached: true } });
+    return void res.setHeader('X-Cache', 'HIT').json(JSON.parse(hit));
+  }
   try {
     const r = await callAnalytics(def.path, qs ? `?${qs}` : '', String(req.id));
     if (r.status >= 400 && r.status < 500) {
@@ -49,7 +58,8 @@ analyticsRouter.get('/:report', authorize('analytics.read'), ah(async (req, res)
     }
     if (r.status >= 500) throw new AppError(503, 'ANALYTICS_UNAVAILABLE', 'Analytics is temporarily unavailable');
     await audit(pool, req, { action: 'ANALYTICS_VIEWED', resourceType: 'report', resourceId: req.params.report });
-    res.json(r.body);
+    await getCache().set(cacheKey, JSON.stringify(r.body), 60);
+    res.setHeader('X-Cache', 'MISS').json(r.body);
   } catch (e) {
     if (e instanceof AppError) throw e;
     throw new AppError(503, 'ANALYTICS_UNAVAILABLE', 'Analytics is temporarily unavailable');

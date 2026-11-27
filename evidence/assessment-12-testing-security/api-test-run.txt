@@ -1,0 +1,92 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 C:/Users/hp/Desktop/MediCore/apps/api
+      Coverage enabled with v8
+
+ ✓ tests/workflow.test.ts (19 tests) 5121ms
+   ✓ appointments: conflicts, concurrency, idempotency (capstone A) > books a slot and rejects an overlapping booking with 409 APPOINTMENT_CONFLICT 509ms
+   ✓ appointments: conflicts, concurrency, idempotency (capstone A) > exactly one of N concurrent requests for the same slot wins (DB exclusion constraint) 373ms
+   ✓ encounter -> prescription -> lab workflow with consent > lab order lifecycle, unit validation, segregation of duties, notification only with consent 562ms
+ ✓ tests/security.test.ts (39 tests) 4326ms
+   ✓ consent changes take effect immediately > revoking treatment consent blocks the treating doctor at once (403 CONSENT_REQUIRED); re-granting restores access 567ms
+ ✓ tests/incidents.test.ts (12 tests) 3564ms
+   ✓ INC-1 unauthorized record access > reproduce: a doctor with no care relationship probes patient records -> denied + detectable in audit 376ms
+   ✓ INC-2 appointment conflict (double booking) > reproduce: parallel bookings of one slot never produce two live appointments 519ms
+   ✓ INC-5 incorrect lab result association > wrong patient never sees the result (bob -> 404) and the alice notification goes only to alice 369ms
+ ✓ tests/fhir.test.ts (10 tests) 4659ms
+   ✓ FHIR export (consent + role aware) > role boundaries: nurse/patient denied, admin may export Patient but not clinical resources 585ms
+   ✓ FHIR sync worker: retries, timeouts, idempotency > treats a slow server as a timeout (retryable) rather than hanging 1180ms
+ ✓ tests/auth.test.ts (12 tests) 4529ms
+   ✓ authentication > rejects bad password and unknown email with the same generic error, and audits both 394ms
+   ✓ authentication > locks the account after 5 failed attempts 760ms
+   ✓ authentication > password reset: single-use token, revokes sessions, same response for unknown email 433ms
+ ✓ tests/analytics.test.ts (3 tests) 5322ms
+   ✓ analytics proxy (Express -> FastAPI) > returns a safe 503 when the analytics service is down (dependency outage) 416ms
+   ✓ analytics proxy (Express -> FastAPI) > serves real reports from PostgreSQL through the service token 2686ms
+   ✓ analytics proxy (Express -> FastAPI) > enforces per-report role access before calling the service 306ms
+ ✓ tests/cache.test.ts (4 tests | 1 skipped) 2821ms
+   ✓ analytics response cache > serves the second identical request from cache; different queries are cached separately 545ms
+ ✓ tests/openapi.test.ts (4 tests) 128ms
+
+ Test Files  8 passed (8)
+      Tests  102 passed | 1 skipped (103)
+   Start at  02:55:56
+   Duration  54.08s (transform 839ms, setup 0ms, collect 15.53s, tests 30.47s, environment 6ms, prepare 2.20s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   86.45 |    80.58 |   89.65 |   86.45 |                   
+ src               |   80.19 |    76.19 |      50 |   80.19 |                   
+  app.ts           |   96.29 |    83.33 |      50 |   96.29 | 60-61             
+  config.ts        |   90.62 |       50 |     100 |   90.62 | 33-35             
+  server.ts        |       0 |        0 |       0 |       0 | 1-18              
+ src/db            |    86.5 |    81.48 |     100 |    86.5 |                   
+  migrate.ts       |   72.72 |       50 |     100 |   72.72 | 23-24,34-40       
+  pool.ts          |     100 |    88.88 |     100 |     100 | 35                
+  reference.ts     |     100 |      100 |     100 |     100 |                   
+  seed.ts          |   85.18 |     87.5 |     100 |   85.18 | 64-71             
+ src/docs          |     100 |    94.87 |     100 |     100 |                   
+  spec.ts          |     100 |    94.87 |     100 |     100 | 118-120,123,125   
+ src/jobs          |   94.93 |    86.84 |      90 |   94.93 |                   
+  handlers.ts      |   94.93 |    86.84 |      90 |   94.93 | 62-65             
+ src/lib           |   91.75 |    86.55 |   85.71 |   91.75 |                   
+  audit.ts         |     100 |    93.75 |     100 |     100 | 19                
+  cache.ts         |   57.14 |       90 |    62.5 |   57.14 | 17-29             
+  errors.ts        |   89.65 |    66.66 |    87.5 |   89.65 | 21,25,27          
+  http.ts          |     100 |      100 |      80 |     100 |                   
+  idempotency.ts   |   96.77 |    78.94 |     100 |   96.77 | 36                
+  jobs.ts          |     100 |    81.81 |     100 |     100 | 10,41             
+  logger.ts        |     100 |        0 |     100 |     100 | 5                 
+  notify.ts        |     100 |      100 |     100 |     100 |                   
+  policy.ts        |     100 |    97.05 |     100 |     100 | 39                
+ src/middleware    |   96.77 |    87.27 |   85.71 |   96.77 |                   
+  core.ts          |   96.77 |    87.27 |   85.71 |   96.77 | 29-30             
+ src/modules/admin |      84 |    54.54 |     100 |      84 |                   
+  routes.ts        |      84 |    54.54 |     100 |      84 | 42-49             
+ ...ules/analytics |     100 |       80 |     100 |     100 |                   
+  routes.ts        |     100 |       80 |     100 |     100 | 31,57,59          
+ ...s/appointments |   71.33 |    66.66 |     100 |   71.33 |                   
+  routes.ts        |   71.33 |    66.66 |     100 |   71.33 | ...61-172,183-188 
+ src/modules/auth  |     100 |    81.81 |    90.9 |     100 |                   
+  routes.ts        |     100 |    81.25 |   85.71 |     100 | ...92,100,104-110 
+  tokens.ts        |     100 |    85.71 |     100 |     100 | 12                
+ ...odules/billing |   66.66 |       85 |     100 |   66.66 |                   
+  routes.ts        |   66.66 |       85 |     100 |   66.66 | 20-30,49-55       
+ ...dules/clinical |   91.04 |    70.58 |     100 |   91.04 |                   
+  routes.ts        |   91.04 |    70.58 |     100 |   91.04 | ...,90-91,143,147 
+ ...odules/consent |     100 |     92.3 |     100 |     100 |                   
+  routes.ts        |     100 |     92.3 |     100 |     100 | 42                
+ src/modules/fhir  |   95.02 |     80.2 |     100 |   95.02 |                   
+  client.ts        |     100 |      100 |     100 |     100 |                   
+  mappers.ts       |     100 |    57.14 |     100 |     100 | ...45-47,54,63-64 
+  routes.ts        |   86.56 |    88.09 |     100 |   86.56 | 53-57,64-65,93-94 
+  service.ts       |     100 |    68.75 |     100 |     100 | 12,16,20,24,40    
+ src/modules/lab   |   82.45 |    72.09 |     100 |   82.45 |                   
+  routes.ts        |   82.45 |    72.09 |     100 |   82.45 | 45-62,86-87       
+ src/modules/org   |   47.79 |    71.42 |     100 |   47.79 |                   
+  routes.ts        |   47.79 |    71.42 |     100 |   47.79 | ...03-111,115-120 
+ ...dules/patients |   86.17 |    62.85 |     100 |   86.17 |                   
+  routes.ts        |   86.17 |    62.85 |     100 |   86.17 | ...02,105,112-117 
+-------------------|---------|----------|---------|---------|-------------------

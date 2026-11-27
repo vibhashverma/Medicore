@@ -1,18 +1,20 @@
 # TODO
 
-- [x] P0 Planning (ARCHITECTURE.md)
-- [ ] P1 Scaffold (monorepo, api/web/analytics/worker, .env.example, git)
-- [ ] P2 Schema, migrations, seed, auth, RBAC, audit
-- [ ] P3 Backend modules (patients → audit logs)
-- [ ] P4 Frontend role dashboards
-- [ ] P5 Python processing + FastAPI analytics
-- [ ] P6 FHIR + notifications (mock-labelled)
-- [ ] P7 Tests & security (IDOR, consent, concurrency, failure paths)
-- [ ] P8 Local run docs + Docker (Docker unverified locally)
-- [ ] P9 GitHub Actions
-- [ ] P10 Deployment guide
-- [ ] P11 Evidence A01–A15 + capstone
-- [ ] P12 Final review report
+## Done
+- [x] P0 planning · P1 scaffold · P2 DB + auth + audit · P3 backend modules · P4 frontend · P5 analytics · P6 FHIR + notifications (mock) · P7 tests + security · P8 local + Docker files · P9 CI files · P10 deployment docs · P11 evidence · P12 review
 
-## Assessment checklist
-A01 ☐ A02 ☐ A03 ☐ A04 ☐ A05 ☐ A06 ☐ A07 ☐ A08 ☐ A09 ☐ A10 ☐ A11 ☐ A12 ☐ A13 ☐ A14 ☐ A15 ☐ Capstone ☐
+## Needs your accounts / infrastructure (cannot be done from the dev machine)
+- [ ] Create GitHub repo; push `main`, `develop`; run `scripts/setup-github-protection.sh OWNER/REPO`; replace `@OWNER-*` in CODEOWNERS
+- [ ] Get CI green (first run); attach logs → evidence 09, 10, 11
+- [ ] Configure `staging` / `production` Environments (secrets: SSH_HOST, SSH_USER, SSH_KEY, ENV_FILE; vars: STAGING_HOST, PRODUCTION_HOST; production required reviewers)
+- [ ] Provision VM + DNS + HTTPS; first deploy; bootstrap admin → evidence 14 checklist
+- [ ] Run `backup.sh` + `restore-validate.sh`; exercise a real DB restart during traffic (INC-4)
+- [ ] Optional: public FHIR test server; real email/SMS sandbox account
+
+## Engineering backlog
+- [ ] Waiting-list offer accept/decline → auto-book
+- [ ] Map validated lab results to FHIR Observation; FHIR Bundle import
+- [ ] MFA (TOTP); break-glass access with mandatory justification + alerts
+- [ ] Separate DB roles for migrations vs runtime; shared rate-limit store; queue-age metric/alerts
+- [ ] axe accessibility pass; demo recording; load test of booking endpoint
+- [ ] Audit-log partitioning + retention job (reviewed migration)

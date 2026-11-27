@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from app import processing as p  # noqa: E402
+from app import processing as p
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 100_000
 random.seed(7)

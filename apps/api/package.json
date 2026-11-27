@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "node dist/server.js",
-    "build": "tsup src/server.ts --format cjs --clean",
+    "build": "tsup",
     "migrate": "tsx src/db/migrate.ts",
     "seed": "tsx src/db/seed.ts",
     "db:dev": "tsx scripts/dev-db.ts",
@@ -34,7 +34,8 @@
     "@medicore/shared-types": "*",
     "@medicore/shared-config": "*",
     "luxon": "^3.5.0",
-    "zod-to-json-schema": "^3.24.1"
+    "zod-to-json-schema": "^3.24.1",
+    "ioredis": "^5.4.2"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.8",
@@ -53,6 +54,7 @@
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.0",
     "vitest": "^2.1.8",
-    "@types/luxon": "^3.4.2"
+    "@types/luxon": "^3.4.2",
+    "@vitest/coverage-v8": "^2.1.8"
   }
 }

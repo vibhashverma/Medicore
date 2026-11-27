@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { RoleGate } from '@/components/Shell';
 import { Async, Badge, Card, PageHeader, Table, Td, fmt } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
-import { get, list } from '@/lib/api';
+import { get } from '@/lib/api';
 
 interface Summary { diagnoses: { id: string; code: string; description: string; createdAt: string }[]; medications: { id: string; medication: string; doseValue: number; doseUnit: string; frequency: string; durationDays: number; status: string }[]; labs: { id: string; testName: string; status: string; orderedAt: string }[]; encounters: { id: string; status: string; chiefComplaint?: string; startedAt?: string }[] }
 interface LabDetail { testName: string; results: { id: string; analyte: string; value: string; unit: string; refLow?: string; refHigh?: string; flag: string }[] }

@@ -40,3 +40,10 @@ export async function grantConsent(patientId: string, scope = 'treatment') {
   await pool.query(`INSERT INTO consents (patient_id, scope, recorded_by) VALUES ($1,$2,$3) ON CONFLICT DO NOTHING`, [patientId, scope, rows[0].user_id]);
 }
 export const closeDb = () => pool.end();
+
+/** Empty migrated database with reference data only (what a fresh production install looks like). */
+export async function runBootstrapReset() {
+  await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
+  await runMigrations(pool);
+  clearTokens();
+}

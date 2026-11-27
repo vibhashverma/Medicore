@@ -1,0 +1,15 @@
+# Changes to these paths need an explicit review from the listed owners (enforced by branch protection:
+# "Require review from Code Owners"). Replace OWNER with the real GitHub user/team handles.
+# Access control (RBAC, record-level authorization, consent, sessions)
+/apps/api/src/lib/policy.ts                 @OWNER-security
+/apps/api/src/middleware/                   @OWNER-security
+/apps/api/src/modules/auth/                 @OWNER-security
+/apps/api/src/modules/consent/              @OWNER-security
+/packages/shared-types/src/index.ts         @OWNER-security
+# Clinical data structures and migrations
+/database/migrations/                       @OWNER-data
+/apps/api/src/db/                           @OWNER-data
+# Delivery pipeline and deployment
+/.github/                                   @OWNER-devops
+/docker/                                    @OWNER-devops
+/docker-compose*.yml                        @OWNER-devops

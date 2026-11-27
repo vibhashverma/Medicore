@@ -22,6 +22,7 @@ import { analyticsRouter } from './modules/analytics/routes';
 import { fhirRouter } from './modules/fhir/routes';
 import swaggerUi from 'swagger-ui-express';
 import { buildOpenApi } from './docs/spec';
+import { getCache } from './lib/cache';
 
 client.collectDefaultMetrics();
 const httpDuration = new client.Histogram({ name: 'http_request_duration_seconds', help: 'HTTP latency', labelNames: ['method', 'route', 'status'], buckets: [0.01, 0.05, 0.1, 0.3, 1, 3] });
@@ -53,7 +54,7 @@ export function createApp() {
   app.get('/health', (_req, res) => res.json({ status: 'ok' }));
   app.get('/ready', async (_req, res) => {
     if (shuttingDown) return void res.status(503).json({ status: 'shutting_down' });
-    try { await pool.query('SELECT 1'); res.json({ status: 'ready', db: 'up' }); } catch { res.status(503).json({ status: 'not_ready', db: 'down' }); }
+    try { await pool.query('SELECT 1'); const c = process.env.REDIS_URL ? ((await getCache().ping()) ? 'up' : 'degraded') : 'disabled'; res.json({ status: 'ready', db: 'up', cache: c }); } catch { res.status(503).json({ status: 'not_ready', db: 'down' }); }
   });
   app.get('/metrics', async (req, res) => {
     if (req.header('x-service-token') !== config.SERVICE_TOKEN && config.NODE_ENV === 'production') return void res.status(401).end();

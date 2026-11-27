@@ -1,6 +1,7 @@
 -- MediCore core schema. Synthetic data only. All timestamps are timestamptz (UTC).
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE SEQUENCE mrn_seq START 1000;
 
 -- ===== Identity & access =====
@@ -110,6 +111,10 @@ CREATE TABLE patients (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now());
 CREATE INDEX patients_name_idx ON patients (lower(last_name), lower(first_name));
+-- the search endpoint uses contains-matching (LIKE '%term%'), which only trigram indexes can serve
+CREATE INDEX patients_last_trgm ON patients USING gin (lower(last_name) gin_trgm_ops);
+CREATE INDEX patients_first_trgm ON patients USING gin (lower(first_name) gin_trgm_ops);
+CREATE INDEX patients_mrn_trgm ON patients USING gin (lower(mrn) gin_trgm_ops);
 
 -- "Record relationship": which staff member is treating which patient
 CREATE TABLE patient_care_assignments (

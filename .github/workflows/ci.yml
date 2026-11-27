@@ -1,0 +1,220 @@
+# MediCore CI. Every job must pass before a PR can merge into develop/main (configure these as required status checks).
+# STATUS: authored locally; it has not run yet because the repository is not on GitHub. First run evidence goes in evidence/assessment-11-cicd/.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12"
+  # Throw-away values for CI only. Real secrets live in GitHub Environments, never in this file.
+  JWT_ACCESS_SECRET: ci-only-access-secret-0123456789abcdef0123456789abcdef
+  SERVICE_TOKEN: ci-only-service-token-0123456789abcdef0123456789abcdef
+  SEED_PASSWORD: ci-only-Password-123
+
+jobs:
+  lint-and-types:
+    name: Lint + type-check (Node)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: OpenAPI + Postman are up to date
+        run: |
+          npm run docs:generate -w apps/api
+          git diff --exit-code docs/api || (echo "::error::docs/api is stale. Run 'npm run docs:generate -w apps/api' and commit." && exit 1)
+
+  api-tests:
+    name: API tests (Vitest + Supertest, real PostgreSQL/Redis/FastAPI)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: medicore, POSTGRES_PASSWORD: medicore, POSTGRES_DB: medicore_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U medicore" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://medicore:medicore@localhost:5432/medicore_test
+      TEST_DATABASE_URL: postgresql://medicore:medicore@localhost:5432/medicore_test
+      REDIS_TEST_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: apps/analytics/requirements*.txt }
+      - run: npm ci
+      - name: Python venv for the analytics integration test
+        run: |
+          python -m venv apps/analytics/.venv
+          apps/analytics/.venv/bin/pip install -r apps/analytics/requirements-dev.txt
+      - run: npm exec -w apps/api -- vitest run --coverage --reporter=default --reporter=json --outputFile=test-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: api-test-results, path: "apps/api/test-results.json\napps/api/coverage" }
+
+  python-tests:
+    name: Python tests (pytest + HTTPX) + lint + benchmark
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/analytics } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}", cache: pip, cache-dependency-path: apps/analytics/requirements*.txt }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check app tests benchmarks
+      - run: pytest -q
+      - run: python benchmarks/bench_processing.py 50000 | tee benchmark.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: python-benchmark, path: apps/analytics/benchmark.txt }
+
+  web-tests:
+    name: Web unit tests + production build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci
+      - run: npm test -w apps/web
+      - run: npm run build -w apps/web
+      - run: npm run build -w apps/api && npm run build -w apps/worker
+
+  e2e:
+    name: End-to-end (Playwright, real browsers)
+    runs-on: ubuntu-latest
+    needs: [lint-and-types]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: medicore, POSTGRES_PASSWORD: medicore, POSTGRES_DB: postgres }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U medicore" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://medicore:medicore@localhost:5432/medicore_e2e
+      E2E_DATABASE_URL: postgresql://medicore:medicore@localhost:5432/medicore_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: npm run e2e -w apps/web
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report, path: "apps/web/playwright-report\napps/web/test-results" }
+
+  migrations:
+    name: Migration check (apply on empty DB, re-apply is a no-op)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: medicore, POSTGRES_PASSWORD: medicore, POSTGRES_DB: medicore }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U medicore" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://medicore:medicore@localhost:5432/medicore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci
+      - name: Apply migrations from scratch
+        run: npm run migrate | tee first.txt && grep -q "Applied" first.txt
+      - name: Idempotent re-run
+        run: npm run migrate | tee second.txt && grep -q "No pending migrations" second.txt
+      - name: Critical constraints exist
+        run: |
+          psql "$DATABASE_URL" -tAc "select conname from pg_constraint where conname in ('appt_no_provider_overlap','appt_no_patient_overlap')" | sort | tee c.txt
+          test "$(wc -l < c.txt)" = "2"
+          psql "$DATABASE_URL" -tAc "select count(*) from pg_trigger where tgname like 'audit_logs_no_%'" | grep -q "^2$"
+
+  security-scan:
+    name: Dependency + secret scanning
+    runs-on: ubuntu-latest
+    permissions: { contents: read, security-events: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ env.NODE_VERSION }}", cache: npm }
+      - run: npm ci
+      - name: npm audit (production dependencies, fail on high+)
+        run: npm audit --omit=dev --audit-level=high
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: pip-audit
+        run: pip install pip-audit && pip-audit -r apps/analytics/requirements.txt
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Dependency review (PRs)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with: { fail-on-severity: high }
+
+  docker:
+    name: Container builds + compose smoke test
+    runs-on: ubuntu-latest
+    needs: [lint-and-types]
+    env:
+      WEB_ORIGIN: http://localhost:3000
+      POSTGRES_PASSWORD: ci-postgres-pass
+      REDIS_PASSWORD: ci-redis-pass
+      ANALYTICS_DB_PASSWORD: ci-analytics-pass
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Validate compose file
+        run: docker compose config -q
+      - name: Build all images
+        run: docker compose --profile demo build
+      - name: Start stack
+        run: docker compose --profile demo up -d
+      - name: Wait for web to be healthy
+        run: |
+          for i in $(seq 1 60); do
+            s=$(docker inspect -f '{{.State.Health.Status}}' medicore-web-1 2>/dev/null || echo starting)
+            [ "$s" = "healthy" ] && break; sleep 3
+          done
+          docker compose ps
+          test "$s" = "healthy"
+      - name: Smoke checks
+        run: |
+          curl -fsS http://localhost:3000/login -o /dev/null
+          curl -fsS http://localhost:3000/api/openapi.json | grep -q '"openapi"'
+          # the database must NOT be reachable from the host
+          ! (echo > /dev/tcp/127.0.0.1/5432) 2>/dev/null
+          # containers run as non-root
+          for c in api worker analytics web; do
+            u=$(docker compose exec -T $c id -u); echo "$c uid=$u"; test "$u" != "0"
+          done
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+      - if: always()
+        run: docker compose --profile demo down -v

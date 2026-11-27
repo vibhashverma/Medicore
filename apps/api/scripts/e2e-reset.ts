@@ -7,8 +7,8 @@ import { runMigrations } from '../src/db/migrate';
 import { seedAll } from '../src/db/seed';
 
 async function main() {
-  const base = new URL(config.DATABASE_URL);
-  const dbName = 'medicore_e2e';
+  const base = new URL(process.env.E2E_DATABASE_URL ?? config.DATABASE_URL);
+  const dbName = process.env.E2E_DATABASE_URL ? base.pathname.slice(1) : 'medicore_e2e';
   const admin = new Pool({ connectionString: Object.assign(new URL(base), { pathname: '/postgres' }).toString() });
   const exists = await admin.query('SELECT 1 FROM pg_database WHERE datname=$1', [dbName]);
   if (!exists.rowCount) await admin.query(`CREATE DATABASE ${dbName}`);

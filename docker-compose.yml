@@ -1,0 +1,138 @@
+# MediCore — Docker environment.  STATUS: written but NOT yet built/run by the author (no Docker on the dev machine);
+# CI builds the images (see .github/workflows/ci.yml). Verify with `docker compose config` and `docker compose up --build`.
+#
+# Network design:
+#   backend  (internal: true) -> db, redis. No route to the outside world, no published ports.
+#   frontend                  -> web (the ONLY published port). The browser talks to web; web proxies /api/* to api.
+
+name: medicore
+
+x-backend: &backend
+  build: { context: ., dockerfile: docker/backend.Dockerfile }
+  image: medicore/backend:${IMAGE_TAG:-local}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &backend-env
+    NODE_ENV: ${NODE_ENV:-production}
+    API_PORT: "4000"
+    WEB_ORIGIN: ${WEB_ORIGIN:?set WEB_ORIGIN, e.g. http://localhost:3000}
+    PUBLIC_API_URL: ${WEB_ORIGIN}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    DATABASE_URL: postgresql://medicore_app:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/medicore
+    REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD}@redis:6379
+    JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+    SERVICE_TOKEN: ${SERVICE_TOKEN:?set SERVICE_TOKEN}
+    ANALYTICS_URL: http://analytics:8000
+    FHIR_BASE_URL: ${FHIR_BASE_URL:-http://fhir-mock:4010/fhir}
+    NOTIFY_MODE: mock
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medicore_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: medicore
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?set ANALYTICS_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    networks: [backend]            # internal-only: unreachable from the host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medicore_app -d medicore"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    stop_grace_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD}", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment: { REDIS_PASSWORD: "${REDIS_PASSWORD}" }
+
+  migrate:                          # one-shot: applies SQL migrations + syncs roles/permissions, then exits
+    <<: *backend
+    restart: "no"
+    command: ["node", "api/dist/db/migrate.js"]
+    healthcheck: { disable: true }
+    depends_on: { db: { condition: service_healthy } }
+    networks: [backend]
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_healthy }
+    networks: [backend, frontend]
+    stop_grace_period: 15s
+
+  worker:
+    <<: *backend
+    command: ["node", "worker/dist/index.js"]
+    environment: { <<: *backend-env, WORKER_HEALTH_PORT: "4020" }
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4020/ || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [backend, frontend]
+    stop_grace_period: 20s
+
+  analytics:
+    build: { context: ., dockerfile: docker/analytics.Dockerfile }
+    image: medicore/analytics:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      # read-only database role (created by docker/initdb/10-readonly-role.sh); never the application role
+      ANALYTICS_DATABASE_URL: postgresql://medicore_ro:${ANALYTICS_DB_PASSWORD:?set ANALYTICS_DB_PASSWORD}@db:5432/medicore
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    networks: [backend]            # only the API (also on backend) can reach it
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args: { API_INTERNAL_URL: "http://api:4000" }
+    image: medicore/web:${IMAGE_TAG:-local}
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp, /app/apps/web/.next/cache]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports: ["${WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    networks: [frontend]
+
+  fhir-mock:                        # demo/staging only; clearly a MOCK
+    profiles: [demo]
+    build: { context: ., dockerfile: docker/fhir-mock.Dockerfile }
+    restart: unless-stopped
+    networks: [frontend]
+
+networks:
+  backend: { internal: true }
+  frontend: {}
+
+volumes:
+  pgdata:
+  redisdata:

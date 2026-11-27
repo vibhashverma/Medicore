@@ -7,11 +7,13 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import statistics
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from datetime import UTC, datetime
+from typing import Any
 
 # Reference metadata: canonical unit, allowed alternative units (with factor to canonical) and a plausible physical range.
 ANALYTE_CATALOG: dict[str, dict[str, Any]] = {
@@ -50,17 +52,17 @@ def parse_dt(value: Any) -> datetime | None:
     if value in (None, ""):
         return None
     try:
-        d = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        d = datetime.fromisoformat(str(value))  # Python >= 3.11 accepts a trailing Z
     except ValueError:
         raise ValueError(f"bad timestamp {value!r}") from None
-    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    return d if d.tzinfo else d.replace(tzinfo=UTC)
 
 
 def parse_float(value: Any) -> float | None:
     if value is None or str(value).strip() == "":
         return None
     f = float(str(value).strip())  # ValueError -> malformed
-    if f != f or f in (float("inf"), float("-inf")):
+    if not math.isfinite(f):
         raise ValueError("not finite")
     return f
 

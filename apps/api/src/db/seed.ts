@@ -63,7 +63,7 @@ if (require.main === module) {
   /* eslint-disable @typescript-eslint/no-require-imports */
   const { pool } = require('./pool') as typeof import('./pool');
   const { config } = require('../config') as typeof import('../config');
-  if (config.NODE_ENV === 'production') { console.error('Refusing to seed demo data in production'); process.exit(1); }
+  if (config.NODE_ENV === 'production' && process.env.ALLOW_DEMO_SEED !== 'true') { console.error('Refusing to seed demo data in production (staging may set ALLOW_DEMO_SEED=true)'); process.exit(1); }
   seedAll(pool, config.SEED_PASSWORD)
     .then((r) => console.log(`Seeded synthetic data: ${Object.keys(r.users).length} users. Password comes from SEED_PASSWORD.`))
     .catch((e) => { console.error(e.message); process.exitCode = 1; })

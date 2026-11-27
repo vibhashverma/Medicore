@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Pool } from 'pg';
 
-const DIR = path.resolve(__dirname, '../../../../database/migrations');
+const DIR = process.env.MIGRATIONS_DIR ?? path.resolve(__dirname, '../../../../database/migrations');
 
 /** Applies pending *.sql files in name order, each in its own transaction. Idempotent. */
 export async function runMigrations(pool: Pool, dir = DIR): Promise<string[]> {

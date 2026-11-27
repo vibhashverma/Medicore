@@ -1,0 +1,13 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 C:/Users/hp/Desktop/MediCore/apps/web
+
+ ✓ src/lib/nav.test.ts (4 tests) 12ms
+ ✓ src/lib/api.test.ts (6 tests) 42ms
+ ✓ src/components/ui.test.tsx (9 tests) 524ms
+
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+   Start at  03:07:32
+   Duration  6.05s (transform 333ms, setup 2.82s, collect 761ms, tests 579ms, environment 8.90s, prepare 814ms)
+

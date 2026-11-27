@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\hp\Desktop\MediCore\apps\analytics\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\hp\Desktop\MediCore\apps\analytics
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_processing.py::test_lab_sample_dataset_validation_and_report PASSED [ 11%]
+tests/test_processing.py::test_missing_required_columns_is_a_dataset_error PASSED [ 22%]
+tests/test_processing.py::test_bad_json_is_rejected[not json] PASSED     [ 33%]
+tests/test_processing.py::test_bad_json_is_rejected[{"rows": 5}] PASSED  [ 44%]
+tests/test_processing.py::test_bad_json_is_rejected[[1,2]] PASSED        [ 55%]
+tests/test_processing.py::test_nan_and_infinity_values_are_malformed_not_crashes PASSED [ 66%]
+tests/test_processing.py::test_implausible_value_rejected PASSED         [ 77%]
+tests/test_processing.py::test_appointment_sample_report PASSED          [ 88%]
+tests/test_processing.py::test_stats_helpers PASSED                      [100%]
+
+============================== 9 passed in 0.15s ==============================
