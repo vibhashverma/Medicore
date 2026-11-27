@@ -1,7 +1,7 @@
 // SYNTHETIC DATA ONLY. Every name, email and number below is fictional.
 import { Pool } from 'pg';
 import argon2 from 'argon2';
-import { PERMISSIONS, ROLES, ROLE_PERMISSIONS } from '@medicore/shared-types';
+import { syncReferenceData } from './reference';
 
 export interface SeedResult {
   users: Record<string, string>; staff: Record<string, string>; patients: Record<string, string>;
@@ -12,13 +12,7 @@ export async function seedAll(pool: Pool, password: string): Promise<SeedResult>
   const hash = await argon2.hash(password);
   const out: SeedResult = { users: {}, staff: {}, patients: {}, departments: {}, password };
 
-  for (const p of PERMISSIONS) await pool.query('INSERT INTO permissions(code) VALUES ($1) ON CONFLICT DO NOTHING', [p]);
-  for (const r of ROLES) {
-    await pool.query('INSERT INTO roles(name) VALUES ($1) ON CONFLICT DO NOTHING', [r]);
-    for (const p of ROLE_PERMISSIONS[r]) {
-      await pool.query(`INSERT INTO role_permissions(role_id, permission_code) SELECT id, $2 FROM roles WHERE name=$1 ON CONFLICT DO NOTHING`, [r, p]);
-    }
-  }
+  await syncReferenceData(pool);
 
   for (const [code, name] of [['CARD', 'Cardiology'], ['GEN', 'General Medicine'], ['LAB', 'Laboratory'], ['ADM', 'Administration']]) {
     const r = await pool.query(`INSERT INTO departments(code, name) VALUES ($1,$2) ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name RETURNING id`, [code, name]);

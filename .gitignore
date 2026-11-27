@@ -12,3 +12,5 @@ __pycache__
 test-results
 playwright-report
 .devdb.log
+AGENTS.md
+e2e/.seed.json

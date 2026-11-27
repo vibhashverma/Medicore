@@ -1,0 +1,13 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3101
+- Network:       http://10.139.48.245:3101
+✓ Ready in 2.5s
+✓ Running next.config.ts took 147ms
+
+ GET /login 200 in 1276ms (next.js: 588ms, application-code: 688ms)
+ GET /dashboard 200 in 137ms (next.js: 49ms, application-code: 89ms)
+ GET /login 200 in 81ms (next.js: 9ms, application-code: 72ms)
+ GET /login 200 in 67ms (next.js: 9ms, application-code: 58ms)
+ GET /login 200 in 112ms (next.js: 7ms, application-code: 105ms)
+ GET /dashboard 200 in 63ms (next.js: 9ms, application-code: 54ms)
+[?25h

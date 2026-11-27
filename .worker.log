@@ -1,0 +1,9 @@
+
+> medicore@0.1.0 dev:worker
+> npm run dev -w apps/worker
+
+
+> @medicore/worker@0.1.0 dev
+> tsx watch src/index.ts
+
+{"level":30,"time":1795813044132,"service":"api","msg":"worker started"}

@@ -1,0 +1,21 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3100
+- Network:       http://10.139.48.245:3100
+✓ Ready in 2.1s
+✓ Running next.config.ts took 221ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  The following mandatory changes were made to your tsconfig.json:
+
+  	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+  Turbopack has seen frequent file updates and is waiting for the filesystem to settle (0.5s elapsed so far; last modified: "\\\\?\\C:\\Users\\hp\\Desktop\\MediCore\\node_modules\\next\\dist\\compiled\\@edge-runtime\\cookies").
+○ Compiling /login ...
+ GET /login 200 in 1401ms (next.js: 672ms, application-code: 729ms)
+[?25h

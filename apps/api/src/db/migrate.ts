@@ -33,6 +33,7 @@ if (require.main === module) {
   /* eslint-disable @typescript-eslint/no-require-imports */
   const { pool } = require('./pool') as typeof import('./pool');
   runMigrations(pool)
+    .then(async (a) => { await require('./reference').syncReferenceData(pool); return a; })
     .then((a) => console.log(a.length ? `Applied: ${a.join(', ')}` : 'No pending migrations'))
     .catch((e) => { console.error(e.message); process.exitCode = 1; })
     .finally(() => pool.end());
