@@ -43,7 +43,7 @@ analyticsRouter.get('/:report', authorize('analytics.read'), ah(async (req, res)
   }
   const qs = new URLSearchParams(req.query as Record<string, string>).toString();
   try {
-    const r = await callAnalytics(def.path, qs ? `?${qs}` : '', req.id);
+    const r = await callAnalytics(def.path, qs ? `?${qs}` : '', String(req.id));
     if (r.status >= 400 && r.status < 500) {
       throw new AppError(r.status === 422 ? 400 : r.status, r.body?.error?.code ?? 'ANALYTICS_REJECTED', r.body?.error?.message ?? 'Analytics request rejected', r.body?.error?.details);
     }

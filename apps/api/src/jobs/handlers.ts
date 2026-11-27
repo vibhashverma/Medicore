@@ -4,6 +4,7 @@ import { q1 } from '../db/pool';
 import { queueNotification } from '../lib/notify';
 import { hasActiveConsent } from '../lib/policy';
 import { logger } from '../lib/logger';
+import { exportResource } from '../modules/fhir/service';
 
 // ---- notification adapter (sandbox). NOTHING here talks to a real email/SMS provider. ----
 export interface OutboundMessage { channel: 'email' | 'sms'; to: string; subject: string; body: string; idempotencyKey: string }
@@ -61,6 +62,10 @@ const handlers: Record<string, Handler> = {
     const a = await q1(db, `SELECT id, patient_id, status FROM appointments WHERE id=$1`, [job.payload.appointmentId]);
     if (!a || !['scheduled', 'confirmed'].includes(a.status)) return;
     await queueNotification(db, { patientId: a.patient_id, type: 'appointment_reminder', key: `appt:${a.id}:reminder`, payload: { appointmentId: a.id } });
+  },
+
+  async fhir_export(db, job) {
+    await exportResource(db, job.payload.resourceType, job.payload.localId);
   },
 
   /** A slot was freed: offer it to the first compatible waiting-list entry (once per freed appointment). */

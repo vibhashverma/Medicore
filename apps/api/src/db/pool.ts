@@ -1,5 +1,8 @@
-import { Pool, PoolClient, QueryResultRow } from 'pg';
+import { Pool, PoolClient, QueryResultRow, types } from 'pg';
 import { config } from '../config';
+
+// DATE columns (e.g. date_of_birth) stay 'YYYY-MM-DD' strings. The default parser builds a local-time Date, which shifts the day in non-UTC zones.
+types.setTypeParser(1082, (v: string) => v);
 
 export type Db = Pool | PoolClient;
 

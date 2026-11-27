@@ -19,6 +19,7 @@ import { billingRouter } from './modules/billing/routes';
 import { consentRouter } from './modules/consent/routes';
 import { adminRouter } from './modules/admin/routes';
 import { analyticsRouter } from './modules/analytics/routes';
+import { fhirRouter } from './modules/fhir/routes';
 
 client.collectDefaultMetrics();
 const httpDuration = new client.Histogram({ name: 'http_request_duration_seconds', help: 'HTTP latency', labelNames: ['method', 'route', 'status'], buckets: [0.01, 0.05, 0.1, 0.3, 1, 3] });
@@ -68,6 +69,7 @@ export function createApp() {
   v1.use('/lab-orders', labRouter);
   v1.use('/invoices', billingRouter);
   v1.use('/analytics', analyticsRouter);
+  v1.use('/fhir', fhirRouter);
   v1.use('/', consentRouter);
   v1.use('/', orgRouter);
   v1.use('/', adminRouter);
