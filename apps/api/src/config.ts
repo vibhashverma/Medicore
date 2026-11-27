@@ -7,6 +7,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   API_PORT: z.coerce.number().default(4000),
+  PUBLIC_API_URL: z.string().default('http://localhost:4000'),
   WEB_ORIGIN: z.string().default('http://localhost:3000'),
   DATABASE_URL: z.string().min(1),
   TEST_DATABASE_URL: z.string().optional(),

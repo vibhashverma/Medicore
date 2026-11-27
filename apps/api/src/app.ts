@@ -20,6 +20,8 @@ import { consentRouter } from './modules/consent/routes';
 import { adminRouter } from './modules/admin/routes';
 import { analyticsRouter } from './modules/analytics/routes';
 import { fhirRouter } from './modules/fhir/routes';
+import swaggerUi from 'swagger-ui-express';
+import { buildOpenApi } from './docs/spec';
 
 client.collectDefaultMetrics();
 const httpDuration = new client.Histogram({ name: 'http_request_duration_seconds', help: 'HTTP latency', labelNames: ['method', 'route', 'status'], buckets: [0.01, 0.05, 0.1, 0.3, 1, 3] });
@@ -31,6 +33,10 @@ export function createApp() {
   app.use(requestId);
   app.use(pinoHttp({ logger, genReqId: (req) => (req as any).id, customProps: (req) => ({ userId: (req as any).user?.id }),
     serializers: { req: (r) => ({ id: r.id, method: r.method, url: r.url?.split('?')[0] }), res: (r) => ({ statusCode: r.statusCode }) } }));
+  // API docs are public and static; mounted before helmet because Swagger UI needs inline scripts.
+  const openapi = buildOpenApi(config.PUBLIC_API_URL);
+  app.get('/api/openapi.json', (_req, res) => res.json(openapi));
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi, { customSiteTitle: 'MediCore API' }));
   app.use(helmet());
   app.use(cors({ origin: config.WEB_ORIGIN, credentials: true }));
   app.use(express.json({ limit: '200kb' }));

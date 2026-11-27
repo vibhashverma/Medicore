@@ -1,0 +1,2567 @@
+{
+  "info": {
+    "name": "MediCore API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Generated from the OpenAPI registry. Run \"POST /auth/login\" first; the token is stored in {{accessToken}}. Synthetic data only."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor1@medicore.test\",\n  \"password\": \"<password>\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json(); if (j.data) pm.collectionVariables.set(\"accessToken\", j.data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/password-reset/request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/password-reset/request",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "password-reset",
+                "request"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.test\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/password-reset/confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/password-reset/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "password-reset",
+                "confirm"
+              ]
+            },
+            "description": "Authentication: none (public).\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"string\",\n  \"password\": \"string\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "GET /patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist, doctor, nurse, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /patients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"string\",\n  \"email\": \"user@example.test\",\n  \"address\": \"string\",\n  \"medicalHistory\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /patients/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "PATCH /patients/{id}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"string\",\n  \"email\": \"user@example.test\",\n  \"address\": \"string\",\n  \"medicalHistory\": \"string\",\n  \"status\": \"active\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /patients/{id}/care-assignments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}/care-assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}",
+                "care-assignments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /patients/{id}/summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}",
+                "summary"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /patients/{id}/appointments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}",
+                "appointments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staff & Departments",
+      "item": [
+        {
+          "name": "GET /departments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "departments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /departments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "departments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"name\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /departments/{id}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/departments/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "departments",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /staff",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/staff",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/staff",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.test\",\n  \"password\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"staffType\": \"doctor\",\n  \"departmentId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"licenseNo\": \"string\",\n  \"specialty\": \"string\",\n  \"timezone\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /staff/{id}",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/staff/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "roles"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Providers",
+      "item": [
+        {
+          "name": "GET /providers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/providers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "providers"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /providers/{id}/schedules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/providers/{{id}}/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "providers",
+                "{{id}}",
+                "schedules"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "PUT /providers/{id}/schedules",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/providers/{{id}}/schedules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "providers",
+                "{{id}}",
+                "schedules"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /providers/{id}/time-off",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/providers/{{id}}/time-off",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "providers",
+                "{{id}}",
+                "time-off"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /providers/{id}/availability",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/providers/{{id}}/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "providers",
+                "{{id}}",
+                "availability"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "GET /appointments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /appointments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"providerId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"startAt\": \"2026-03-02T15:00:00Z\",\n  \"durationMinutes\": 5,\n  \"reason\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /appointments/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, nurse, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /appointments/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}",
+                "cancel"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /appointments/{id}/confirm",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}/confirm",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}",
+                "confirm"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist, doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /appointments/{id}/check-in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}/check-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}",
+                "check-in"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist, doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /appointments/{id}/no-show",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}/no-show",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}",
+                "no-show"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist, doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /appointments/{id}/reschedule",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/appointments/{{id}}/reschedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "appointments",
+                "{{id}}",
+                "reschedule"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist, doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startAt\": \"2026-03-02T15:00:00Z\",\n  \"durationMinutes\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /waiting-list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/waiting-list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "waiting-list"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /waiting-list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/waiting-list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "waiting-list"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"providerId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"earliestAt\": \"2026-03-02T15:00:00Z\",\n  \"latestAt\": \"2026-03-02T15:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /waiting-list/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/waiting-list/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "waiting-list",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encounters",
+      "item": [
+        {
+          "name": "GET /encounters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, doctor, nurse.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /encounters",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"appointmentId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"providerId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"chiefComplaint\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /encounters/mine",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "mine"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /encounters/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, doctor, nurse.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /encounters/{id}/notes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}",
+                "notes"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, nurse.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /encounters/{id}/observations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}/observations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}",
+                "observations"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, nurse.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"display\": \"string\",\n  \"value\": 1,\n  \"unit\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /encounters/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}",
+                "complete"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Diagnoses",
+      "item": [
+        {
+          "name": "POST /encounters/{id}/diagnoses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}/diagnoses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}",
+                "diagnoses"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"string\",\n  \"description\": \"string\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prescriptions",
+      "item": [
+        {
+          "name": "POST /encounters/{id}/prescriptions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/encounters/{{id}}/prescriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "encounters",
+                "{{id}}",
+                "prescriptions"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"medication\": \"string\",\n  \"doseValue\": 0,\n  \"doseUnit\": \"mg\",\n  \"frequency\": \"once_daily\",\n  \"durationDays\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/prescriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prescriptions"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, doctor, nurse.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /prescriptions/{id}/activate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/prescriptions/{{id}}/activate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "{{id}}",
+                "activate"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /prescriptions/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/prescriptions/{{id}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "{{id}}",
+                "cancel"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /prescriptions/{id}/discontinue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/prescriptions/{{id}}/discontinue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "{{id}}",
+                "discontinue"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /prescriptions/{id}/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/prescriptions/{{id}}/complete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "prescriptions",
+                "{{id}}",
+                "complete"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Laboratory",
+      "item": [
+        {
+          "name": "POST /lab-orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"encounterId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"testCode\": \"string\",\n  \"testName\": \"string\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /lab-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, doctor, nurse, lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /lab-orders/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, doctor, nurse, lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/collect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/collect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "collect"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/receive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/receive",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "receive"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/start",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/start",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "start"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/reject",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "reject"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/cancel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "cancel"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/results",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "results"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /lab-orders/{id}/validate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/lab-orders/{{id}}/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "lab-orders",
+                "{{id}}",
+                "validate"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): lab_technician.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "item": [
+        {
+          "name": "GET /invoices",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /invoices",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): billing_officer.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"encounterId\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\",\n  \"items\": [\n    {\n      \"description\": \"string\",\n      \"quantity\": 1,\n      \"unitCents\": 0\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /invoices/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /invoices/{id}/issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices/{{id}}/issue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices",
+                "{{id}}",
+                "issue"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): billing_officer.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /invoices/{id}/pay-simulated",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices/{{id}}/pay-simulated",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices",
+                "{{id}}",
+                "pay-simulated"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): billing_officer.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /invoices/{id}/void",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/invoices/{{id}}/void",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "invoices",
+                "{{id}}",
+                "void"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): billing_officer.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consent",
+      "item": [
+        {
+          "name": "GET /patients/{id}/consents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}/consents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}",
+                "consents"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /patients/{id}/consents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/patients/{{id}}/consents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "patients",
+                "{{id}}",
+                "consents"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": \"treatment\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /consents/{id}/revoke",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/consents/{{id}}/revoke",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "consents",
+                "{{id}}",
+                "revoke"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "GET /audit-logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/audit-logs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "audit-logs"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /me/access-history",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/me/access-history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "me",
+                "access-history"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "GET /notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): patient, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        {
+          "name": "GET /admin/failed-jobs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/failed-jobs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "failed-jobs"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /admin/failed-jobs/{id}/retry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/failed-jobs/{{id}}/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "failed-jobs",
+                "{{id}}",
+                "retry"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "GET /admin/overview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/admin/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "admin",
+                "overview"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "GET /analytics/{report}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/analytics/{{report}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analytics",
+                "{{report}}"
+              ]
+            },
+            "description": "population is aggregate; groups under 5 are suppressed\n\nAuthentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist, doctor, lab_technician, billing_officer, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "FHIR",
+      "item": [
+        {
+          "name": "GET /fhir/{type}/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fhir/{{type}}/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fhir",
+                "{{type}}",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /fhir/sync",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fhir/sync",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fhir",
+                "sync"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resourceType\": \"Patient\",\n  \"id\": \"3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /fhir/sync-status/{type}/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fhir/sync-status/{{type}}/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fhir",
+                "sync-status",
+                "{{type}}",
+                "{{id}}"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /fhir/import",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fhir/import",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fhir",
+                "import"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        },
+        {
+          "name": "POST /fhir/import-remote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/fhir/import-remote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "fhir",
+                "import-remote"
+              ]
+            },
+            "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): doctor, admin.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check."
+          }
+        }
+      ]
+    }
+  ]
+}
