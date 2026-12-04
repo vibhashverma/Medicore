@@ -755,10 +755,10 @@
                     "lastName": "string",
                     "dateOfBirth": "1990-01-31",
                     "sex": "female",
-                    "phone": "string",
-                    "email": "user@example.test",
-                    "address": "string",
-                    "medicalHistory": "string"
+                    "phone": "",
+                    "email": "",
+                    "address": "",
+                    "medicalHistory": ""
                   }
                 }
               }
@@ -820,13 +820,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
                       }
                     ]
                   },
@@ -834,14 +834,14 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "format": "email",
-                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                       }
                     ]
                   },
@@ -849,13 +849,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "maxLength": 300
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 300
                       }
                     ]
                   },
@@ -863,13 +863,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "maxLength": 5000
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 5000
                       }
                     ]
                   }
@@ -886,10 +886,10 @@
                 "lastName": "string",
                 "dateOfBirth": "1990-01-31",
                 "sex": "female",
-                "phone": "string",
-                "email": "user@example.test",
-                "address": "string",
-                "medicalHistory": "string"
+                "phone": "",
+                "email": "",
+                "address": "",
+                "medicalHistory": ""
               }
             }
           }
@@ -1007,10 +1007,10 @@
                     "lastName": "string",
                     "dateOfBirth": "1990-01-31",
                     "sex": "female",
-                    "phone": "string",
-                    "email": "user@example.test",
-                    "address": "string",
-                    "medicalHistory": "string",
+                    "phone": "",
+                    "email": "",
+                    "address": "",
+                    "medicalHistory": "",
                     "status": "active"
                   }
                 }
@@ -1093,13 +1093,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
                       }
                     ]
                   },
@@ -1107,14 +1107,14 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "format": "email",
-                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                       }
                     ]
                   },
@@ -1122,13 +1122,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "maxLength": 300
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 300
                       }
                     ]
                   },
@@ -1136,13 +1136,13 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "maxLength": 5000
-                      },
-                      {
-                        "type": "string",
                         "enum": [
                           ""
                         ]
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 5000
                       }
                     ]
                   },
@@ -1161,10 +1161,10 @@
                 "lastName": "string",
                 "dateOfBirth": "1990-01-31",
                 "sex": "female",
-                "phone": "string",
-                "email": "user@example.test",
-                "address": "string",
-                "medicalHistory": "string",
+                "phone": "",
+                "email": "",
+                "address": "",
+                "medicalHistory": "",
                 "status": "active"
               }
             }

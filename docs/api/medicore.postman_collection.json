@@ -286,7 +286,7 @@
             "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role(s): receptionist.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"string\",\n  \"email\": \"user@example.test\",\n  \"address\": \"string\",\n  \"medicalHistory\": \"string\"\n}"
+              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"medicalHistory\": \"\"\n}"
             }
           }
         },
@@ -348,7 +348,7 @@
             "description": "Authentication: access token (cookie `mc_at` or `Authorization: Bearer`).\n\nRequired role: any authenticated user; record-level authorization applies.\n\nRecord-level authorization and consent are enforced server-side in addition to the role check.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"string\",\n  \"email\": \"user@example.test\",\n  \"address\": \"string\",\n  \"medicalHistory\": \"string\",\n  \"status\": \"active\"\n}"
+              "raw": "{\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"dateOfBirth\": \"1990-01-31\",\n  \"sex\": \"female\",\n  \"phone\": \"\",\n  \"email\": \"\",\n  \"address\": \"\",\n  \"medicalHistory\": \"\",\n  \"status\": \"active\"\n}"
             }
           }
         },
