@@ -1,5 +1,5 @@
 # One image for the Express API, the background worker and the one-shot migration job (different commands in compose).
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 RUN apk add --no-cache python3 make g++       # build tools for the argon2 native module
 COPY package.json package-lock.json ./
@@ -18,7 +18,7 @@ RUN npm run build -w apps/api && npm run build -w apps/worker
 # production dependencies only
 RUN npm ci --omit=dev --workspace apps/api --workspace apps/worker --include-workspace-root=false
 
-FROM node:22-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production MIGRATIONS_DIR=/app/database/migrations
 WORKDIR /app
 RUN apk add --no-cache tini && addgroup -S app && adduser -S app -G app

@@ -1,5 +1,5 @@
 # MOCK FHIR server (demo/staging only). Not a real integration.
-FROM node:22-alpine
+FROM node:26-alpine
 WORKDIR /app
 RUN addgroup -S app && adduser -S app -G app
 COPY package.json package-lock.json ./
