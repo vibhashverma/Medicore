@@ -1,5 +1,8 @@
 # MediCore — Hospital, Appointment & Patient Care Management Platform
 
+**Live demo (Render, free plan):** https://medicore-hms-web.onrender.com
+> Status on 2026-12-04: the web page loads, but the API is not responding yet, so sign-in does not work. Setup and limits: [docs/deployment/RENDER.md](docs/deployment/RENDER.md).
+
 Educational project (Technical Skills Evaluation Cohort, Project 03). **Synthetic data only. Payments are simulated. Integrations are mocked/sandboxed and labelled as such.** Not a compliance certification — see [Known limitations](#known-limitations).
 
 | Layer | Tech |
