@@ -14,3 +14,6 @@ playwright-report
 .devdb.log
 AGENTS.md
 e2e/.seed.json
+*.log
+*.tsbuildinfo
+.seed.json

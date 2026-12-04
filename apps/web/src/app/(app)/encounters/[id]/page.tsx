@@ -1,7 +1,7 @@
 'use client';
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm , type FieldValues } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { diagnosisSchema, labOrderSchema, noteSchema, observationSchema, prescriptionSchema } from '@medicore/shared-validation';
@@ -22,9 +22,9 @@ interface Enc {
 
 const FREQ = ['once_daily', 'twice_daily', 'three_times_daily', 'four_times_daily', 'weekly', 'as_needed'];
 
-function Form<T extends z.ZodTypeAny>({ schema, path, id, ok, children, defaults, submit }: { schema: T; path: string; id: string; ok: string; defaults?: Partial<z.infer<T>>; submit: string; children: (r: ReturnType<typeof useForm<z.infer<T>>>) => React.ReactNode }) {
-  const f = useForm<z.infer<T>>({ resolver: zodResolver(schema), defaultValues: defaults as any });
-  const m = useAction((v: z.infer<T>) => post(`/encounters/${id}/${path}`, v), { ok, invalidate: [['encounter', id]], onSuccess: () => f.reset(defaults as any) });
+function Form<V extends FieldValues>({ schema, path, id, ok, children, defaults, submit }: { schema: z.ZodType<V, FieldValues>; path: string; id: string; ok: string; defaults?: Partial<V>; submit: string; children: (r: ReturnType<typeof useForm<FieldValues, unknown, V>>) => React.ReactNode }) {
+  const f = useForm<FieldValues, unknown, V>({ resolver: zodResolver(schema), defaultValues: defaults as any });
+  const m = useAction((v: V) => post(`/encounters/${id}/${path}`, v), { ok, invalidate: [['encounter', id]], onSuccess: () => f.reset(defaults as any) });
   return (
     <form noValidate className="space-y-2" onSubmit={f.handleSubmit((v) => m.mutate(v, { onError: (e) => applyServerErrors(e, f.setError as any) }))}>
       {children(f)}

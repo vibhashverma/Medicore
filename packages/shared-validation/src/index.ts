@@ -21,7 +21,7 @@ export const passwordResetRequestSchema = z.object({ email: z.string().email() }
 export const passwordResetConfirmSchema = z.object({ token: z.string().min(20).max(200), password: passwordSchema });
 
 /** HTML forms send '' for an untouched optional field; treat that as absent instead of failing validation. */
-const blankToUndefined = <T extends z.ZodTypeAny>(s: T) => z.union([z.literal(''), s]).optional().transform((v) => (v === '' ? undefined : (v as z.infer<T> | undefined)));
+const blankToUndefined = <T extends z.ZodType>(s: T) => z.union([z.literal('').transform(() => undefined), s]).optional();
 
 export const patientCreateSchema = z.object({
   firstName: name, lastName: name, dateOfBirth: z.string().date(),

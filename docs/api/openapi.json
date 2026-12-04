@@ -143,8 +143,9 @@
                 "properties": {
                   "email": {
                     "type": "string",
+                    "maxLength": 200,
                     "format": "email",
-                    "maxLength": 200
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "password": {
                     "type": "string",
@@ -155,8 +156,7 @@
                 "required": [
                   "email",
                   "password"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "email": "doctor1@medicore.test",
@@ -416,8 +416,9 @@
                 "properties": {
                   "email": {
                     "type": "string",
+                    "maxLength": 200,
                     "format": "email",
-                    "maxLength": 200
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "password": {
                     "type": "string",
@@ -436,7 +437,8 @@
                   },
                   "dateOfBirth": {
                     "type": "string",
-                    "format": "date"
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                   },
                   "sex": {
                     "type": "string",
@@ -455,8 +457,7 @@
                   "lastName",
                   "dateOfBirth",
                   "sex"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "email": "user@example.test",
@@ -522,13 +523,13 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "format": "email"
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   }
                 },
                 "required": [
                   "email"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "email": "user@example.test"
@@ -612,8 +613,7 @@
                 "required": [
                   "token",
                   "password"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "token": "string",
@@ -804,7 +804,8 @@
                   },
                   "dateOfBirth": {
                     "type": "string",
-                    "format": "date"
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                   },
                   "sex": {
                     "type": "string",
@@ -816,20 +817,61 @@
                     ]
                   },
                   "phone": {
-                    "type": "string",
-                    "pattern": "^\\+?[0-9 ()-]{7,20}$"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "email": {
-                    "type": "string",
-                    "format": "email"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "address": {
-                    "type": "string",
-                    "maxLength": 300
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 300
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "medicalHistory": {
-                    "type": "string",
-                    "maxLength": 5000
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -837,8 +879,7 @@
                   "lastName",
                   "dateOfBirth",
                   "sex"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "firstName": "string",
@@ -1036,7 +1077,8 @@
                   },
                   "dateOfBirth": {
                     "type": "string",
-                    "format": "date"
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
                   },
                   "sex": {
                     "type": "string",
@@ -1048,20 +1090,61 @@
                     ]
                   },
                   "phone": {
-                    "type": "string",
-                    "pattern": "^\\+?[0-9 ()-]{7,20}$"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^\\+?[0-9 ()-]{7,20}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "email": {
-                    "type": "string",
-                    "format": "email"
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "address": {
-                    "type": "string",
-                    "maxLength": 300
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 300
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "medicalHistory": {
-                    "type": "string",
-                    "maxLength": 5000
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "string",
+                        "enum": [
+                          ""
+                        ]
+                      }
+                    ]
                   },
                   "status": {
                     "type": "string",
@@ -1071,8 +1154,7 @@
                       "deceased"
                     ]
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "example": {
                 "firstName": "string",
@@ -1484,8 +1566,7 @@
                 "required": [
                   "code",
                   "name"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "code": "string",
@@ -1730,7 +1811,8 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "format": "email"
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "password": {
                     "type": "string",
@@ -1760,7 +1842,8 @@
                   },
                   "departmentId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "licenseNo": {
                     "type": "string",
@@ -1781,8 +1864,7 @@
                   "firstName",
                   "lastName",
                   "staffType"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "email": "user@example.test",
@@ -2473,15 +2555,18 @@
                 "properties": {
                   "patientId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "providerId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "startAt": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                   },
                   "durationMinutes": {
                     "type": "integer",
@@ -2497,8 +2582,7 @@
                   "patientId",
                   "providerId",
                   "startAt"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "patientId": "3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10",
@@ -2676,8 +2760,7 @@
                     "type": "string",
                     "maxLength": 300
                   }
-                },
-                "additionalProperties": false
+                }
               },
               "example": {
                 "reason": "string"
@@ -3028,7 +3111,8 @@
                 "properties": {
                   "startAt": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                   },
                   "durationMinutes": {
                     "type": "integer",
@@ -3038,8 +3122,7 @@
                 },
                 "required": [
                   "startAt"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "startAt": "2026-03-02T15:00:00Z",
@@ -3193,19 +3276,23 @@
                 "properties": {
                   "patientId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "providerId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "earliestAt": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                   },
                   "latestAt": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
                   }
                 },
                 "required": [
@@ -3213,8 +3300,7 @@
                   "providerId",
                   "earliestAt",
                   "latestAt"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "patientId": "3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10",
@@ -3501,15 +3587,18 @@
                 "properties": {
                   "patientId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "appointmentId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "providerId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "chiefComplaint": {
                     "type": "string",
@@ -3518,8 +3607,7 @@
                 },
                 "required": [
                   "patientId"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "patientId": "3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10",
@@ -3755,8 +3843,7 @@
                 },
                 "required": [
                   "body"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "body": "string"
@@ -3879,8 +3966,7 @@
                   "display",
                   "value",
                   "unit"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "code": "string",
@@ -4002,8 +4088,7 @@
                 "required": [
                   "code",
                   "description"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "code": "string",
@@ -4218,8 +4303,8 @@
                   },
                   "doseValue": {
                     "type": "number",
-                    "exclusiveMinimum": true,
                     "minimum": 0,
+                    "exclusiveMinimum": true,
                     "maximum": 100000
                   },
                   "doseUnit": {
@@ -4256,8 +4341,7 @@
                   "doseUnit",
                   "frequency",
                   "durationDays"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "medication": "string",
@@ -4819,7 +4903,8 @@
                 "properties": {
                   "encounterId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "testCode": {
                     "type": "string",
@@ -4836,8 +4921,7 @@
                   "encounterId",
                   "testCode",
                   "testName"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "encounterId": "3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10",
@@ -5787,13 +5871,17 @@
                 "properties": {
                   "patientId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "encounterId": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   },
                   "items": {
+                    "minItems": 1,
+                    "maxItems": 100,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -5818,18 +5906,14 @@
                         "description",
                         "quantity",
                         "unitCents"
-                      ],
-                      "additionalProperties": false
-                    },
-                    "minItems": 1,
-                    "maxItems": 100
+                      ]
+                    }
                   }
                 },
                 "required": [
                   "patientId",
                   "items"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "patientId": "3f2b8c1e-9a4d-4e0b-8f6a-2d1c7b5e9a10",
@@ -6316,8 +6400,7 @@
                 },
                 "required": [
                   "scope"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "scope": "treatment"
@@ -7107,14 +7190,14 @@
                   },
                   "id": {
                     "type": "string",
-                    "format": "uuid"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                   }
                 },
                 "required": [
                   "resourceType",
                   "id"
-                ],
-                "additionalProperties": false
+                ]
               },
               "example": {
                 "resourceType": "Patient",

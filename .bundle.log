@@ -1,5 +1,0 @@
-{"level":30,"time":1795814574998,"service":"api","port":4399,"msg":"api listening"}
-{"level":30,"time":1795814577387,"service":"api","req":{"id":"162806c9-3b52-4618-b3fc-ad6a3a77a752","method":"GET","url":"/ready"},"res":{"statusCode":200},"responseTime":123,"msg":"request completed"}
-{"level":30,"time":1795814577766,"service":"api","req":{"id":"f41510f5-ab2b-4b83-8972-bdc082f59e9e","method":"POST","url":"/api/v1/auth/login"},"res":{"statusCode":401},"responseTime":308,"msg":"request completed"}
-{"level":30,"time":1795814577865,"service":"api","req":{"id":"dc07621f-4901-4750-8e84-383b4a9a2769","method":"GET","url":"/api/docs/"},"res":{"statusCode":200},"responseTime":4,"msg":"request completed"}
-{"level":30,"time":1795814577935,"service":"api","req":{"id":"2f21ba0f-bb9d-4596-a966-8e08342c6cbc","method":"GET","url":"/metrics"},"res":{"statusCode":401},"responseTime":2,"msg":"request completed"}

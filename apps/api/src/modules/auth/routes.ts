@@ -70,7 +70,8 @@ authRouter.post('/login', loginLimiter, ah(async (req, res) => {
   if (!user) { await argon2.verify(await getDummy(), password).catch(() => false); return fail('unknown_user'); }
   if (user.locked_until && new Date(user.locked_until) > new Date()) return fail('locked');
   if (user.status !== 'active') return fail('inactive');
-  const ok = await argon2.verify(user.password_hash, password).catch(() => false);
+  // Deliberately no catch: a verify that cannot run (e.g. out of memory) is a server error, not a wrong password to count towards lockout.
+  const ok = await argon2.verify(user.password_hash, password);
   if (!ok) {
     const n = user.failed_logins + 1;
     await pool.query(`UPDATE users SET failed_logins=$2::int, locked_until = CASE WHEN $2::int >= $3::int THEN now() + ($4 || ' minutes')::interval END, updated_at=now() WHERE id=$1`,

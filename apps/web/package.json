@@ -12,7 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@hookform/resolvers": "^3.9.1",
+    "@hookform/resolvers": "^5.9.2",
     "@medicore/shared-config": "*",
     "@medicore/shared-types": "*",
     "@medicore/shared-validation": "*",
@@ -20,8 +20,8 @@
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "react-hook-form": "^7.54.0",
-    "zod": "^3.24.1"
+    "react-hook-form": "^7.55.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",

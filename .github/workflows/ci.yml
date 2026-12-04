@@ -1,11 +1,11 @@
 # MediCore CI. Every job must pass before a PR can merge into develop/main (configure these as required status checks).
-# STATUS: authored locally; it has not run yet because the repository is not on GitHub. First run evidence goes in evidence/assessment-11-cicd/.
+# Run results are recorded in PROJECT_STATUS.md.
 name: CI
 
 on:
   pull_request:
   push:
-    branches: [main, develop]
+    branches: [main, develop, "fix/**"]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -68,7 +68,7 @@ jobs:
         run: |
           python -m venv apps/analytics/.venv
           apps/analytics/.venv/bin/pip install -r apps/analytics/requirements-dev.txt
-      - run: npm exec -w apps/api -- vitest run --coverage --reporter=default --reporter=json --outputFile=test-results.json
+      - run: npm exec -w apps/api -- vitest run --coverage --reporter=default --reporter=github-actions --reporter=json --outputFile=test-results.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-test-results, path: "apps/api/test-results.json\napps/api/coverage" }
@@ -121,7 +121,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web
-      - run: npm run e2e -w apps/web
+      - run: npm run e2e -w apps/web -- --reporter=list,github,html
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: playwright-report, path: "apps/web/playwright-report\napps/web/test-results" }

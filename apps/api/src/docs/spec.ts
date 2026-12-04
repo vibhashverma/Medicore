@@ -1,4 +1,3 @@
-import { zodToJsonSchema } from 'zod-to-json-schema';
 import { z, type ZodTypeAny } from 'zod';
 import { ROLE_PERMISSIONS, type Permission, type Role } from '@medicore/shared-types';
 import * as v from '@medicore/shared-validation';
@@ -131,7 +130,7 @@ export function buildOpenApi(serverUrl = 'http://localhost:4000') {
   for (const ep of ENDPOINTS) {
     const params: any[] = [...(ep.path.match(/\{(\w+)\}/g) ?? []).map((p) => ({ name: p.slice(1, -1), in: 'path', required: true, schema: { type: 'string' } })),
       ...(ep.query ?? []).map((q) => ({ name: q, in: 'query', required: false, schema: { type: 'string' } }))];
-    const schema = ep.body ? (zodToJsonSchema(ep.body as any, { target: 'openApi3', $refStrategy: 'none' }) as any) : undefined;
+    const schema = ep.body ? (z.toJSONSchema(ep.body, { target: 'openapi-3.0', io: 'input', unrepresentable: 'any' }) as any) : undefined;
     if (schema) delete schema.$schema;
     const ex = ep.example ?? example(schema);
     const roles = rolesFor(ep.perms);
