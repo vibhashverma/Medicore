@@ -1,6 +1,6 @@
 fastapi>=0.115
 uvicorn[standard]>=0.30
-psycopg[binary]>=3.2
+psycopg[binary]>=3.3.9
 pydantic>=2.8
 # 1.46.0 (pulled in by FastAPI) made every request fail with HTTP 500; remove this cap once a fixed pair is verified.
 opentelemetry-api<1.46
