@@ -1,0 +1,63 @@
+# Render Blueprint: DEMO deployment on free instances. Synthetic data only.
+# Limits: services sleep when idle; the free database expires 30 days after creation; no FHIR server; no Redis.
+# The three https://*.onrender.com values assume Render grants these service names. If it adds a suffix,
+# correct them in the dashboard and redeploy (the web service must be REBUILT after changing API_INTERNAL_URL).
+databases:
+  - name: medicore-hms-db
+    plan: free
+    databaseName: medicore
+    user: medicore_app
+    ipAllowList: []
+
+services:
+  - type: web
+    name: medicore-hms-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    dockerCommand: sh /app/render-start.sh
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: PORT, value: "4000" }
+      - { key: API_PORT, value: "4000" }
+      - { key: COOKIE_SECURE, value: "true" }
+      - { key: NOTIFY_MODE, value: mock }
+      - { key: WEB_ORIGIN, value: "https://medicore-hms-web.onrender.com" }
+      - { key: PUBLIC_API_URL, value: "https://medicore-hms-api.onrender.com" }
+      - { key: ANALYTICS_URL, value: "https://medicore-hms-analytics.onrender.com" }
+      - key: DATABASE_URL
+        fromDatabase: { name: medicore-hms-db, property: connectionString }
+      - { key: JWT_ACCESS_SECRET, generateValue: true }
+      - { key: SERVICE_TOKEN, generateValue: true }
+      - { key: ALLOW_DEMO_SEED, value: "true" }
+      - { key: SEED_PASSWORD, sync: false }
+
+  # Public on the free plan (no free private services); every report requires the service token.
+  # Uses the application database user; its queries run in read-only transactions.
+  - type: web
+    name: medicore-hms-analytics
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/analytics.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - { key: PORT, value: "8000" }
+      - key: SERVICE_TOKEN
+        fromService: { name: medicore-hms-api, type: web, envVarKey: SERVICE_TOKEN }
+      - key: ANALYTICS_DATABASE_URL
+        fromDatabase: { name: medicore-hms-db, property: connectionString }
+
+  - type: web
+    name: medicore-hms-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./docker/web.Dockerfile
+    dockerContext: .
+    healthCheckPath: /login
+    envVars:
+      - { key: PORT, value: "3000" }
+      - { key: HOSTNAME, value: "0.0.0.0" }
+      - { key: API_INTERNAL_URL, value: "https://medicore-hms-api.onrender.com" }

@@ -26,6 +26,7 @@ COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/apps/api/dist ./api/dist
 COPY --from=build --chown=app:app /app/apps/worker/dist ./worker/dist
 COPY --chown=app:app database/migrations ./database/migrations
+COPY --chown=app:app docker/render-start.sh ./render-start.sh
 USER app
 EXPOSE 4000
 # tini forwards SIGTERM so the API/worker can shut down gracefully

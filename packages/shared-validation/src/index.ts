@@ -63,7 +63,7 @@ export const observationSchema = z.object({
 export const diagnosisSchema = z.object({ code: z.string().trim().regex(/^[A-Z][0-9A-Z.]{1,9}$/, 'Use an ICD-style code'), description: z.string().trim().min(2).max(200) });
 export const prescriptionSchema = z.object({
   medication: z.string().trim().min(2).max(100),
-  doseValue: z.number().positive().max(100000),
+  doseValue: z.number().positive('Dose must be greater than 0').max(100000),
   doseUnit: z.enum(['mg', 'g', 'mcg', 'ml', 'units', 'tablet']),
   frequency: z.enum(['once_daily', 'twice_daily', 'three_times_daily', 'four_times_daily', 'weekly', 'as_needed']),
   durationDays: z.number().int().min(1).max(365),
