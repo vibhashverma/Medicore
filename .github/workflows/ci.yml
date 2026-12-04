@@ -69,7 +69,7 @@ jobs:
           python -m venv apps/analytics/.venv
           apps/analytics/.venv/bin/pip install -r apps/analytics/requirements-dev.txt
       - run: npm exec -w apps/api -- vitest run --coverage --reporter=default --reporter=github-actions --reporter=json --outputFile=test-results.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: api-test-results, path: "apps/api/test-results.json\napps/api/coverage" }
 
@@ -85,7 +85,7 @@ jobs:
       - run: ruff check app tests benchmarks
       - run: pytest -q
       - run: python benchmarks/bench_processing.py 50000 | tee benchmark.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: python-benchmark, path: apps/analytics/benchmark.txt }
 
   web-tests:
@@ -122,7 +122,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: apps/web
       - run: npm run e2e -w apps/web -- --reporter=list,github,html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: playwright-report, path: "apps/web/playwright-report\napps/web/test-results" }
 
