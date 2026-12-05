@@ -1,0 +1,18 @@
+# Single-VM overlay that BUILDS on the server (no registry needed), with Caddy in front for automatic HTTPS.
+#   docker compose -f docker-compose.yml -f docker-compose.vm.yml --profile demo up -d --build
+# Only Caddy publishes ports; web, api, analytics, database and cache are not reachable from the internet.
+services:
+  web:
+    ports: !reset []
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN:?set DOMAIN}", ACME_EMAIL: "${ACME_EMAIL:-}" }
+    volumes: ["./docker/Caddyfile.vm:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
+    depends_on: { web: { condition: service_healthy } }
+    networks: [frontend]
+
+volumes:
+  caddy_data:
+  caddy_config:

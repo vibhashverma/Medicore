@@ -1,7 +1,7 @@
 # MediCore — Hospital, Appointment & Patient Care Management Platform
 
-**Live demo (Render, free plan):** https://medicore-hms-web.onrender.com
-> Status on 2026-12-04: the web page loads, but the API is not responding yet, so sign-in does not work. Setup and limits: [docs/deployment/RENDER.md](docs/deployment/RENDER.md).
+**Live demo (Microsoft Azure):** https://medicore-cf1775.centralindia.cloudapp.azure.com
+> Synthetic data only. Demo passwords are not published. Runs as Docker Compose on one VM with Caddy for HTTPS (`docker-compose.vm.yml`).
 
 Educational project (Technical Skills Evaluation Cohort, Project 03). **Synthetic data only. Payments are simulated. Integrations are mocked/sandboxed and labelled as such.** Not a compliance certification — see [Known limitations](#known-limitations).
 
